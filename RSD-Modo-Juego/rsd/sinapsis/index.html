@@ -1,0 +1,423 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sinapsis VR</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap">
+<style>
+:root{--bg:#02050c;--fg:#eaf6ff;--cy:#5fe4ff;--pk:#ff4fd8}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Montserrat,system-ui,sans-serif;overflow:hidden}
+canvas{display:block;touch-action:none}
+.sc{position:fixed;inset:0;display:none;z-index:9;background:#000}
+.sc.on{display:block}
+#iv,#ivb{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+#ip,#ic{position:absolute;background:transparent;border:0;border-radius:999px;cursor:pointer;z-index:2;color:#fff;font:700 13px Montserrat,sans-serif;letter-spacing:.18em;display:flex;align-items:flex-end;justify-content:center;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 28px)}
+#icap{position:absolute;left:5%;right:5%;bottom:calc(env(safe-area-inset-bottom,0px) + 5%);background:rgba(0,0,0,.72);padding:.7em 1.1em;border-radius:.6em;font:500 clamp(15px,2.3vw,30px)/1.35 Montserrat,system-ui,sans-serif;color:#fff;z-index:1;opacity:0;transition:opacity .25s;pointer-events:none}
+#icap.v{opacity:1}#icap b.m{color:#7cc4ff}#icap b.t{color:#ffc247}
+#ic{display:none;border-radius:40px}#ic:hover{box-shadow:0 0 0 3px #ffffffaa}#ip:focus-visible,#ic:focus-visible{outline:3px solid var(--cy);outline-offset:-6px}
+#skip{position:absolute;right:calc(env(safe-area-inset-right,0px) + 18px);bottom:calc(env(safe-area-inset-bottom,0px) + 18px);padding:11px 18px;border-radius:10px;border:1px solid #ffffff55;background:#000a;color:#fff;font:700 13px Montserrat,sans-serif;letter-spacing:.12em;cursor:pointer;display:none;z-index:2}
+#skip:hover,#skip:focus-visible{background:#fff;color:#000;outline:none}
+#lang{background:#02050c;overflow:hidden}
+#lang .bg{position:absolute;inset:-24px;background:url(pano_neurons.jpg) center/cover;filter:blur(3px) brightness(.5) saturate(1.2)}
+#lang .bg:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,#02050c00 0%,#02050cdd 78%)}
+#lang .box{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:0 24px;text-align:center}
+#lang h1{margin:0;font-weight:800;font-size:clamp(40px,8vw,104px);letter-spacing:.2em;text-indent:.2em;text-shadow:0 0 40px #5fe4ff88,0 4px 30px #000}
+#lang p{margin:0;font-weight:600;letter-spacing:.28em;opacity:.85;font-size:clamp(11px,1.5vw,16px)}
+#lang h2{margin:18px 0 0;font-weight:800;letter-spacing:.16em;font-size:clamp(15px,2vw,22px)}
+.lb{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+.lb button{min-width:190px;padding:18px 30px;border-radius:12px;border:1px solid #5fe4ff99;background:#0a284866;backdrop-filter:blur(10px);color:#fff;font:800 17px Montserrat,sans-serif;letter-spacing:.1em;cursor:pointer;box-shadow:0 0 28px #5fe4ff33,inset 0 0 18px #5fe4ff22;transition:background .2s,color .2s}
+.lb button:hover,.lb button:focus-visible{background:#eaf6ff;color:#06182c;outline:none}
+#fade{position:fixed;inset:0;z-index:20;background:#000;opacity:0;pointer-events:none;transition:opacity .45s}
+#hud{position:fixed;left:16px;top:calc(env(safe-area-inset-top,0px) + 14px);max-width:min(440px,70vw);font-size:13px;line-height:1.55;white-space:pre-line;pointer-events:none;text-shadow:0 1px 6px #000,0 0 16px #000;z-index:5}
+#score{position:fixed;right:16px;top:calc(env(safe-area-inset-top,0px) + 14px);font-size:13px;font-weight:700;letter-spacing:.08em;padding:8px 14px;border-radius:999px;background:#06182ccc;border:1px solid #5fe4ff66;z-index:5;display:none;pointer-events:none}
+#vr{position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);padding:12px 18px;border-radius:10px;border:2px solid var(--cy);background:#02050ccc;color:var(--cy);font:800 14px Montserrat,sans-serif;cursor:pointer;display:none;z-index:5}
+#vr:focus-visible{outline:3px solid #fff}
+</style></head><body>
+<div id="hud"></div><div id="score"></div><button id="vr">Entrar a VR / Enter VR</button><div id="fade"></div>
+
+<section class="sc on" id="intro">
+ <video id="iv" playsinline preload="auto" poster="poster.jpg" src="introA.mp4"></video>
+ <video id="ivb" playsinline preload="auto" src="introB.mp4" style="display:none"></video>
+ <audio id="bgm" src="musica.mp3" preload="auto" loop></audio>
+ <div id="icap"></div>
+ <button id="ip" aria-label="Reproducir introducción · Play intro"></button>
+ <button id="ic" aria-label="Comenzar · Start"></button>
+ <button id="skip">SALTAR / SKIP</button>
+</section>
+<section class="sc" id="lang"><div class="bg"></div><div class="box">
+ <h1>SINAPSIS</h1><p>VR · NEUROTRANSMISORES</p>
+ <h2>¿IDIOMA? / LANGUAGE?</h2>
+ <div class="lb"><button data-l="es">Español</button><button data-l="en">English</button></div>
+</div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+'use strict';
+window.onerror=(m,s,l)=>{const h=document.getElementById('hud');if(h){h.style.color='#ff9a8a';h.textContent='Error: '+m+' (línea '+l+')'}};
+const $=id=>document.getElementById(id),clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),lerp=(a,b,k)=>a+(b-a)*k;
+let L='es',started=false,phase='menu',cur='V',doorOpen=false,qi=0,qn=0,opts=[],placedN=0,doneN=0,grab=null,last=0,tt=0,hasXR=false,look=null,down=null,yaw=0,pitch=0,cpitch=0,aimSrc='m',names=[],flight=null,landT=0,fx=null,shots=0,hits=0,landMsg=null;
+const PLANE_Z=-10.5,HOOP_Y=1.9,SY=4.4;
+const D=[
+{n:['Dopamina','Dopamine'],c:0xffc400,f:[['Movimiento','Motivación y atención','Placer y recompensa'],['Movement','Motivation and attention','Pleasure and reward']],i:['Participa en el movimiento, la motivación, la atención y las sensaciones de placer y recompensa. Su falta se relaciona con el Parkinson.','Takes part in movement, motivation, attention and feelings of pleasure and reward. Its lack is linked to Parkinson’s disease.']},
+{n:['Serotonina','Serotonin'],c:0xe63946,f:[['Temperatura corporal y dolor','Estado de ánimo y sueño','Apetito y digestión'],['Body temperature and pain','Mood and sleep','Appetite and digestion']],i:['Regula la temperatura corporal y la percepción del dolor, y participa en el estado de ánimo, el sueño, el apetito y la digestión.','Regulates body temperature and pain perception, and takes part in mood, sleep, appetite and digestion.']},
+{n:['Acetilcolina','Acetylcholine'],c:0x2dc653,f:[['Activa y regula los músculos','Atención, aprendizaje y memoria','Regula el ciclo del sueño'],['Activates and regulates muscles','Attention, learning and memory','Regulates the sleep cycle']],i:['Activa y regula los músculos, participa en la atención, el aprendizaje y la memoria, y regula el ciclo del sueño.','Activates and regulates muscles, takes part in attention, learning and memory, and regulates the sleep cycle.']},
+{n:['Glutamato','Glutamate'],c:0x1e6fff,f:[['Principal neurotransmisor excitador','Regula la excitabilidad del sistema nervioso','Aprendizaje y memoria'],['Main excitatory neurotransmitter','Regulates nervous system excitability','Learning and memory']],i:['Es el principal neurotransmisor excitador. Regula la excitabilidad del sistema nervioso central y participa en los procesos de aprendizaje y memoria.','The main excitatory neurotransmitter. It regulates the excitability of the central nervous system and takes part in learning and memory.']},
+{n:['GABA','GABA'],c:0xa855f7,f:[['Principal neurotransmisor inhibidor','Actúa como un “freno” biológico','Reduce la activación neuronal'],['Main inhibitory neurotransmitter','Acts as a biological “brake”','Reduces neuron firing']],i:['Es el principal neurotransmisor inhibidor. Actúa como un «freno» biológico, reduciendo la probabilidad de activación neuronal.','The main inhibitory neurotransmitter. It acts as a biological “brake”, lowering the likelihood of neuron firing.']},
+{n:['Epinefrina','Epinephrine'],c:0xff7b00,f:[['Aumenta la frecuencia cardíaca','Sube la presión y la glucosa','Lucha o huida'],['Raises heart rate','Raises blood pressure and glucose','Fight or flight']],i:['(Adrenalina) Incrementa la frecuencia cardíaca, la presión sanguínea y la producción de glucosa. Prepara al cuerpo para la respuesta de «lucha o huida».','(Adrenaline) Raises heart rate, blood pressure and glucose production. It prepares the body for the “fight or flight” response.']},
+{n:['Noradrenalina','Norepinephrine'],c:0xff5fa2,f:[['Aumenta alerta y vigilia','Aumenta la concentración','Respuesta al estrés'],['Increases alertness and wakefulness','Increases concentration','Stress response']],i:['(Norepinefrina) Aumenta los niveles de alerta, vigilia y atención, y la respuesta al estrés. Estimula numerosos procesos fisiológicos.','(Noradrenaline) Raises alertness, wakefulness and attention, and the stress response. It stimulates many physiological processes.']},
+{n:['Histamina','Histamine'],c:0x22d3ee,f:[['Regula la vigilia y la presión sanguínea','Participa en alergias e inflamación','Estimula el ácido del estómago'],['Regulates wakefulness and blood pressure','Involved in allergies and inflammation','Stimulates stomach acid']],i:['Regula la vigilia, la presión sanguínea, el dolor y el comportamiento sexual. Participa en las alergias y en las respuestas inflamatorias, y estimula la producción de ácido en el estómago.','Regulates wakefulness, blood pressure, pain and sexual behavior. It takes part in allergies and inflammatory responses, and stimulates stomach acid production.']}];
+const S={es:{vs:'Vesícula Sináptica',sort:'Lleva cada neurotransmisor a su estante.',how:'Arrastra el fondo para mirar · Mantén clic sobre una esfera para moverla · Rueda para acercarla o alejarla',wrong:'Ese no es su estante.',done:'Todos ordenados. Toca un neurotransmisor para iniciar su salida.',q:'¿Qué función corresponde a',bad:'Incorrecto, empieza de nuevo.',win:'¡3 de 3! Entra al portal para salir de la vesícula.',aim:'Apunta al receptor de',aimHow:'Mueve el cursor para apuntar · Clic para disparar · Arrastra el fondo para mirar',pre:'Zona Pre-Sináptica',cle:'Hendidura Sináptica',pos:'Zona Post-Sináptica',recep:'Receptor de',ok:'¡Sinapsis exitosa! {a} se unió a su receptor y la señal continúa en la neurona postsináptica.',wr:'{a} llegó al receptor de {b}, pero no encaja. Cada receptor reconoce solo a su neurotransmisor.',miss:'El neurotransmisor se perdió en la hendidura sináptica. Inténtalo de nuevo.',next:'CONTINUAR',retry:'REINTENTAR',end:'¡Completaste los 8 neurotransmisores!',fly:'Perspectiva superior: observa el viaje por la hendidura sináptica.',sc:'Ordenados',shots:'Aciertos'},
+en:{vs:'Synaptic Vesicle',sort:'Take each neurotransmitter to its shelf.',how:'Drag the background to look around · Hold click on a sphere to move it · Wheel to push or pull it',wrong:'That is not its shelf.',done:'All sorted. Touch a neurotransmitter to start its exit.',q:'Which function belongs to',bad:'Incorrect, start again.',win:'3 of 3! Step into the portal to leave the vesicle.',aim:'Aim at the receptor of',aimHow:'Move the cursor to aim · Click to fire · Drag the background to look around',pre:'Presynaptic Zone',cle:'Synaptic Cleft',pos:'Postsynaptic Zone',recep:'Receptor of',ok:'Successful synapse! {a} bound to its receptor and the signal continues in the postsynaptic neuron.',wr:'{a} reached the receptor of {b}, but it does not fit. Each receptor only recognizes its own neurotransmitter.',miss:'The neurotransmitter was lost in the synaptic cleft. Try again.',next:'CONTINUE',retry:'TRY AGAIN',end:'You completed all 8 neurotransmitters!',fly:'Top view: watch the journey across the synaptic cleft.',sc:'Sorted',shots:'Hits'}};
+const t=k=>S[L][k],nm=i=>D[i].n[L==='es'?0:1],fn=i=>D[i].f[L==='es'?0:1],inf=i=>D[i].i[L==='es'?0:1],col=i=>D[i].c,css=c=>'#'+c.toString(16).padStart(6,'0');
+const hud=s=>{$('hud').textContent=s};
+const say=s=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang=L==='es'?'es-MX':'en-US';u.rate=1.02;speechSynthesis.speak(u)}catch(e){}};
+let AC=null;
+function sfx(k){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime;const p={pick:[520,780,.12],place:[392,784,.22],fire:[200,90,.3],hit:[520,1040,.5],bad:[220,150,.3],ui:[600,720,.08]}[k]||[500,500,.1];
+ o.type=k==='fire'?'sawtooth':'sine';o.frequency.setValueAtTime(p[0],n);o.frequency.exponentialRampToValueAtTime(p[1],n+p[2]);g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.09,n+.02);g.gain.exponentialRampToValueAtTime(.0001,n+p[2]);o.connect(g);g.connect(AC.destination);o.start(n);o.stop(n+p[2]+.05)}catch(e){}}
+
+// ================= renderer, cámara y luces
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));renderer.setSize(innerWidth,innerHeight);
+renderer.xr.enabled=true;try{renderer.xr.setReferenceSpaceType('local-floor')}catch(e){}
+document.body.appendChild(renderer.domElement);const cvs=renderer.domElement;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x030813);
+const camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.05,400);camera.position.set(0,1.6,0);
+const rig=new THREE.Group();rig.add(camera);scene.add(rig);
+const fogV=new THREE.Fog(0x123c70,10,30),fogS=new THREE.Fog(0x1b3566,18,70);
+scene.add(new THREE.HemisphereLight(0x9fd8ff,0x241055,.95));
+const sun=new THREE.DirectionalLight(0xdff2ff,.9);sun.position.set(3,9,5);scene.add(sun);
+const ANI=Math.min(8,renderer.capabilities.getMaxAnisotropy?renderer.capabilities.getMaxAnisotropy():4);
+const TL=new THREE.TextureLoader();
+function loadTex(url,cb){return TL.load(url,tx=>{tx.minFilter=THREE.LinearMipmapLinearFilter;tx.magFilter=THREE.LinearFilter;tx.anisotropy=ANI;cb&&cb(tx)},undefined,()=>{})}
+function canvasTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const tx=new THREE.CanvasTexture(c);tx.anisotropy=ANI;return tx}
+const GT=canvasTex(128,128,(x)=>{const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.25,'rgba(255,255,255,.4)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128)});
+const FADE=canvasTex(256,256,(x)=>{const g=x.createRadialGradient(128,128,0,128,128,128);g.addColorStop(0,'#fff');g.addColorStop(.5,'#fff');g.addColorStop(1,'#000');x.fillStyle=g;x.fillRect(0,0,256,256)});
+function tissueTex(base,rep){const tx=canvasTex(512,512,(x)=>{x.fillStyle=base;x.fillRect(0,0,512,512);
+ for(let i=0;i<900;i++){const a=Math.random()*512,b=Math.random()*512,r=4+Math.random()*26,g=x.createRadialGradient(a,b,0,a,b,r);g.addColorStop(0,Math.random()<.5?'rgba(150,200,255,.11)':'rgba(0,0,20,.18)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.beginPath();x.arc(a,b,r,0,7);x.fill()}
+ for(let i=0;i<6000;i++){x.fillStyle='rgba('+(Math.random()<.5?'255,255,255':'0,0,0')+','+Math.random()*.09+')';x.fillRect(Math.random()*512,Math.random()*512,2,2)}});
+ tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.repeat.set(rep,rep);return tx}
+const glow=(c,s,o)=>{const p=new THREE.Sprite(new THREE.SpriteMaterial({map:GT,color:c,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,opacity:o,fog:false}));p.scale.setScalar(s);return p};
+
+// ================= material "membrana de cristal" (fresnel, como las vesículas del video)
+const glassMats=[];
+function glass(c,rim,base){const m=new THREE.ShaderMaterial({uniforms:{uC:{value:new THREE.Color(c)},uR:{value:new THREE.Color(rim)},uT:{value:0},uB:{value:base==null?.2:base}},
+ vertexShader:'varying vec3 vN;varying vec3 vV;varying vec3 vP;void main(){vec4 mv=modelViewMatrix*vec4(position,1.0);vN=normalize(normalMatrix*normal);vV=normalize(-mv.xyz);vP=position;gl_Position=projectionMatrix*mv;}',
+ fragmentShader:'uniform vec3 uC;uniform vec3 uR;uniform float uT;uniform float uB;varying vec3 vN;varying vec3 vV;varying vec3 vP;float h(vec3 p){return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453);}void main(){vec3 n=normalize(vN);float f=1.0-abs(dot(n,normalize(vV)));float r=pow(f,2.1);float s=smoothstep(.93,1.0,h(floor(vP*26.0+vec3(0.,uT*.4,0.))))*.45;float hl=pow(max(dot(n,normalize(vec3(.45,.75,.55))),0.),22.)*.8;vec3 col=mix(uC*.5,uR,r)+s*uR+hl;float a=clamp(uB+r*.8+s+hl*.6,0.,.96);gl_FragColor=vec4(col,a);}',
+ transparent:true,depthWrite:false});glassMats.push(m);return m}
+
+// ================= paneles holográficos
+const panels=[];
+function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+function mkPanel(w,h,pw,ph){const c=document.createElement('canvas');c.width=pw;c.height=ph;const x=c.getContext('2d'),tx=new THREE.CanvasTexture(c);tx.anisotropy=ANI;tx.minFilter=THREE.LinearFilter;tx.generateMipmaps=false;
+ const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tx,transparent:true,toneMapped:false,fog:false,depthWrite:false}));m.renderOrder=5;
+ m.set=(title,body,cl,size,solid)=>{m._a=[title,body,cl,size,solid];size=size||54;x.clearRect(0,0,pw,ph);const n=parseInt(cl.slice(1),16),R=n>>16&255,G=n>>8&255,B=n&255,g=x.createLinearGradient(0,0,0,ph);
+  if(solid){g.addColorStop(0,cl);g.addColorStop(1,'rgb('+(R*.55|0)+','+(G*.55|0)+','+(B*.55|0)+')')}else{g.addColorStop(0,'rgba(10,36,72,.9)');g.addColorStop(1,'rgba(4,10,30,.93)')}
+  x.save();x.shadowColor=cl;x.shadowBlur=solid?10:26;x.fillStyle=g;rr(x,14,14,pw-28,ph-28,30);x.fill();x.restore();
+  x.strokeStyle=cl;x.lineWidth=3;rr(x,14,14,pw-28,ph-28,30);x.stroke();x.strokeStyle='rgba(255,255,255,.22)';x.lineWidth=2;rr(x,22,22,pw-44,ph-44,24);x.stroke();
+  if(!solid&&body){x.fillStyle=cl;rr(x,14,14,16,ph-28,8);x.fill()}
+  x.fillStyle=solid?((.299*R+.587*G+.114*B)>150?'#06101e':'#fff'):cl;x.textAlign='center';x.font='800 '+size+'px Montserrat,system-ui,sans-serif';x.textBaseline='middle';
+  if(!body){x.fillText(title,pw/2,ph/2+2)}else{x.fillText(title,pw/2,size+24);x.fillStyle='#eaf6ff';x.textAlign='left';x.textBaseline='alphabetic';
+   const fs=Math.round(size*.58);x.font='500 '+fs+'px Montserrat,system-ui,sans-serif';let ln='',y=size*2+34;
+   for(const wd of body.split(' ')){const s=ln+wd+' ';if(x.measureText(s).width>pw-120&&ln){x.fillText(ln,60,y);ln=wd+' ';y+=fs*1.45}else ln=s}x.fillText(ln,60,y)}
+  tx.needsUpdate=true};
+ m.redraw=()=>{m._a&&m.set.apply(null,m._a)};panels.push(m);return m}
+try{document.fonts.load('800 40px Montserrat').then(()=>document.fonts.load('500 30px Montserrat')).then(()=>panels.forEach(p=>p.redraw()))}catch(e){}
+
+// ================= fondos 360° tomados del video
+function mkSky(url,opaque,cb){const g=new THREE.SphereGeometry(150,64,40);g.scale(-1,1,1);
+ const m=new THREE.MeshBasicMaterial({color:0xffffff,fog:false,toneMapped:false,depthWrite:false,transparent:!opaque,opacity:opaque?1:0});
+ const s=new THREE.Mesh(g,m);s.rotation.y=-Math.PI/2;s.renderOrder=opaque?-10:-9;s.frustumCulled=false;s.visible=false;
+ if(url)loadTex(url,tx=>{m.map=tx;m.needsUpdate=true;cb&&cb(tx)});return s}
+const pm=new THREE.PMREMGenerator(renderer);let envV=null,envS=null;
+const skyV=mkSky('pano_vesicle.jpg',true,tx=>{try{envV=pm.fromEquirectangular(tx).texture;if(cur==='V')scene.environment=envV}catch(e){}});
+const skyS=mkSky('pano_syn.jpg',true,tx=>{try{envS=pm.fromEquirectangular(tx).texture;if(cur==='S')scene.environment=envS}catch(e){}});
+const skyL=mkSky('pano_syn_lit.jpg',false);
+const clipV=document.createElement('video');clipV.muted=true;clipV.playsInline=true;clipV.preload='auto';clipV.loop=false;clipV.src='syn_clip.mp4';
+let clipOK=false;clipV.addEventListener('canplay',()=>{clipOK=true});clipV.addEventListener('error',()=>{clipOK=false});
+const skyC=mkSky(null,false);try{const vt=new THREE.VideoTexture(clipV);vt.minFilter=THREE.LinearFilter;vt.magFilter=THREE.LinearFilter;vt.generateMipmaps=false;skyC.material.map=vt;skyC.material.needsUpdate=true}catch(e){}
+scene.add(skyV,skyS,skyL,skyC);
+
+// ================= grupos de escena
+const gV=new THREE.Group(),gS=new THREE.Group();scene.add(gV,gS);gS.visible=false;
+const dustMats=[];
+function dust(n,r0,r1,c,sz,parent){const p=[];for(let i=0;i<n;i++){const v=new THREE.Vector3(Math.random()-.5,(Math.random()-.5)*.8,Math.random()-.5).normalize().multiplyScalar(r0+Math.random()*(r1-r0));p.push(v.x,Math.abs(v.y)+.3,v.z)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));const o=new THREE.Points(g,new THREE.PointsMaterial({map:GT,color:c,size:sz,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.85,fog:false}));parent.add(o);return o}
+
+// ---------- vesícula sináptica
+const floorTexV=tissueTex('#103a70',7);
+const floorV=new THREE.Mesh(new THREE.CircleGeometry(8.5,72).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({map:floorTexV,bumpMap:floorTexV,bumpScale:2.2,color:0xffffff,roughness:.42,metalness:.08,emissive:0x0b3d7a,emissiveIntensity:.55,transparent:true,alphaMap:FADE,envMapIntensity:.9}));floorV.position.y=0;gV.add(floorV);
+for(const [r,o] of [[5.4,.55],[5.5,.3],[3.2,.25]]){const ring=new THREE.Mesh(new THREE.RingGeometry(r,r+.035,96).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0x5fe4ff,transparent:true,opacity:o,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));ring.position.y=.02;gV.add(ring)}
+const dV1=dust(420,2,11,0xff7be9,.1,gV),dV2=dust(380,2,11,0x7fe9ff,.08,gV);
+const bubG=new THREE.SphereGeometry(1,28,20),floaters=[];
+for(let i=0;i<18;i++){const g=new THREE.Group(),s=.28+Math.random()*.5,a=Math.random()*6.28,r=5.5+Math.random()*7;
+ const o=new THREE.Mesh(bubG,glass(0xb43cff,0xff6bf0,.22));o.scale.setScalar(1);g.add(o);
+ for(let k=0;k<5;k++){const d=new THREE.Mesh(bubG,new THREE.MeshBasicMaterial({color:0x7ff0ff}));d.scale.setScalar(.09+Math.random()*.07);d.position.set((Math.random()-.5)*.8,(Math.random()-.5)*.8,(Math.random()-.5)*.8);g.add(d)}
+ g.scale.setScalar(s);g.position.set(Math.sin(a)*r,.6+Math.random()*6,-Math.cos(a)*r);g.userData={b:g.position.clone(),p:Math.random()*6,s:.2+Math.random()*.3};gV.add(g);floaters.push(g)}
+
+// portal de salida
+const portalMat=new THREE.ShaderMaterial({uniforms:{uT:{value:0},uK:{value:.35}},side:THREE.DoubleSide,transparent:true,depthWrite:false,
+ vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+ fragmentShader:'uniform float uT;uniform float uK;varying vec2 vUv;void main(){vec2 p=vUv-.5;float r=length(p)*2.;float a=atan(p.y,p.x);float s=.5+.5*sin(a*5.+r*10.-uT*2.6);vec3 c=mix(vec3(1.,.22,.85),vec3(.35,.92,1.),s*r);c+=vec3(1.)*smoothstep(.5,.0,r);float al=smoothstep(1.,.78,r)*(.45+.55*smoothstep(0.,.6,r));gl_FragColor=vec4(c*uK,al*clamp(uK*1.2,0.,1.));}'});
+const portal=new THREE.Group();portal.position.set(0,1.5,-7.4);gV.add(portal);
+const pDisc=new THREE.Mesh(new THREE.CircleGeometry(1.25,48),portalMat);pDisc.userData={act:'door'};portal.add(pDisc);
+const pRing=new THREE.Mesh(new THREE.TorusGeometry(1.3,.08,16,72),new THREE.MeshBasicMaterial({color:0xff4fd8,fog:false}));portal.add(pRing);
+const pHalo=glow(0xff4fd8,8,.7),pCore=glow(0xffffff,3.2,.8);portal.add(pHalo,pCore);
+const pLight=new THREE.PointLight(0xff4fd8,1.2,16,1.5);pLight.position.set(0,1.6,-6);gV.add(pLight);
+const doorSign=mkPanel(3.4,.78,1020,234);doorSign.position.set(0,3.5,-7.4);gV.add(doorSign);
+
+// estantes cónicos, columnas y esferas de cristal
+const lathe=(p)=>new THREE.LatheGeometry(p.map(([r,y])=>new THREE.Vector2(r,y)),48);
+const coneG=lathe([[.001,0],[.46,0],[.46,.03],[.2,.22],[.15,.22],[.125,.2],[.1,.15],[.001,.14]]),colG=lathe([[.001,0],[.34,0],[.34,.05],[.12,.09],[.07,.14],[.07,.98],[.12,1],[.001,1]]);
+const dotG=new THREE.SphereGeometry(1,10,8),sphG=new THREE.SphereGeometry(1,44,30);
+function mkBall(c){const g=new THREE.Group(),rim=new THREE.Color(c).lerp(new THREE.Color(0xffffff),.45),dotC=rim.clone().lerp(new THREE.Color(0xffffff),.5);
+ const o=new THREE.Mesh(sphG,glass(c,rim.getHex(),.22));o.scale.setScalar(.23);o.renderOrder=3;o.userData={act:'ball',i:-1};
+ const inner=new THREE.Group();for(let k=0;k<9;k++){const d=new THREE.Mesh(dotG,new THREE.MeshBasicMaterial({color:dotC}));d.position.set((Math.random()-.5)*.2,(Math.random()-.5)*.2,(Math.random()-.5)*.2);d.scale.setScalar(.026+Math.random()*.02);inner.add(d)}
+ g.add(inner,o,glow(c,1.1,.55));g.userData.hit=o;return g}
+const stands=[],balls=[];
+D.forEach((d,i)=>{const a=(-48+i*96/7)*Math.PI/180,x=Math.sin(a)*4.9,z=-Math.cos(a)*4.9,g=new THREE.Group();g.position.set(x,0,z);
+ const po=new THREE.Mesh(colG,new THREE.MeshStandardMaterial({color:0x1d3f78,metalness:.8,roughness:.3,emissive:0x0a2a5a,emissiveIntensity:.6,envMapIntensity:1.2}));g.add(po);
+ const co=new THREE.Mesh(coneG,new THREE.MeshPhysicalMaterial({color:d.c,roughness:.3,clearcoat:.9,clearcoatRoughness:.08,emissive:d.c,emissiveIntensity:.18,envMapIntensity:1.2}));co.position.y=1;g.add(co);
+ const gf=new THREE.Mesh(new THREE.CircleGeometry(.9,32).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({map:GT,color:d.c,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,opacity:.35,fog:false}));gf.position.y=.03;g.add(gf);
+ const gl=glow(d.c,1.7,.35);gl.position.y=1.3;g.add(gl);
+ const l=mkPanel(1.15,.3,420,110);l.position.set(0,.62,.15);g.add(l);g.lookAt(0,0,0);gV.add(g);stands.push({l,gf,snap:new THREE.Vector3(x,1.34,z)});
+ const b=mkBall(d.c),a2=(-63+i*18)*Math.PI/180,r=2.2+(i%2)*.75;b.position.set(Math.sin(a2)*r,.34,-Math.cos(a2)*r);b.userData.hit.userData.i=i;b.userData.i=i;b.userData.home=b.position.clone();gV.add(b);balls.push(b)});
+
+// ---------- sinapsis (receptores y cañón)
+const floorTexS=tissueTex('#1c3262',9);
+const floorS=new THREE.Mesh(new THREE.CircleGeometry(17,80).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({map:floorTexS,bumpMap:floorTexS,bumpScale:2.6,roughness:.62,metalness:.04,emissive:0x0a1e4a,emissiveIntensity:.7,transparent:true,alphaMap:FADE,envMapIntensity:.6}));floorS.position.set(0,-6.5,-7);floorS.visible=false;gS.add(floorS);
+function bellGeo(){const sp=new THREE.SplineCurve([[.001,0],[.8,0],[.82,.05],[.7,.1],[.6,.15],[.58,.28],[.64,.55],[.62,.85],[.5,1.1],[.3,1.27],[.12,1.33],[.1,1.29],[.001,1.25]].map(([r,y])=>new THREE.Vector2(r,y)));
+ const g=new THREE.LatheGeometry(sp.getPoints(44),64),p=g.attributes.position;
+ for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),y=p.getY(i);if(y<.14||Math.hypot(x,z)<1e-4)continue;const k=1+.075*Math.cos(Math.atan2(z,x)*8)*Math.min(1,(y-.14)/.3);p.setX(i,x*k);p.setZ(i,z*k)}
+ g.computeVertexNormals();return g}
+const bellG=bellGeo(),bellM=new THREE.MeshStandardMaterial({color:0x3a68ae,roughness:.55,metalness:.05,emissive:0x0d2c66,emissiveIntensity:.9,envMapIntensity:.8});
+{const N=110,im=new THREE.InstancedMesh(bellG,bellM,N),o=new THREE.Object3D();let n=0;
+ for(let i=0;i<N*6&&n<N;i++){const x=(Math.random()-.5)*34,z=-3-Math.random()*26;if(Math.hypot(x,z+7)>16)continue;if(Math.abs(z+10.5)<2.6&&Math.abs(x)<9.5)continue;if(Math.hypot(x,z)<3.2)continue;const s=.22+Math.random()*.3;o.position.set(x,0,z);o.rotation.y=Math.random()*6;o.scale.setScalar(s);o.updateMatrix();im.setMatrixAt(n++,o.matrix)}
+ im.count=n;im.instanceMatrix.needsUpdate=true;im.visible=false;gS.add(im)}
+const dS1=dust(300,2,14,0xff7be9,.1,gS),dS2=dust(260,2,14,0x7fe9ff,.08,gS);
+const floatIs=[];
+const membM=new THREE.MeshStandardMaterial({color:0x8a2596,roughness:.7,emissive:0x3a0f48,emissiveIntensity:.8,transparent:true,opacity:.62,depthWrite:false,envMapIntensity:.5});
+const greenM=new THREE.MeshBasicMaterial({color:0x2fd62a}),darkM=new THREE.MeshStandardMaterial({color:0x2a1a12,roughness:.6,emissive:0x1a0d06,emissiveIntensity:.8});
+// terminal presináptica: axón que se ensancha en un botón sináptico
+function organic(g,k){const p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),f=1+k*Math.sin(y*1.1+Math.atan2(z,x)*3)*Math.min(1,Math.hypot(x,z)/3);p.setX(i,x*f);p.setZ(i,z*f)}g.computeVertexNormals();return g}
+const mitoM=new THREE.MeshStandardMaterial({color:0xe8a050,roughness:.5,emissive:0x6a3a10,emissiveIntensity:.7}),AZM=new THREE.MeshStandardMaterial({color:0x3d1050,roughness:.8,emissive:0x1d0830,emissiveIntensity:.8});
+{const g=organic(lathe([[.001,-27],[1.0,-27],[1.0,-15],[1.35,-13.4],[2.4,-12],[3.7,-10.4],[4.7,-8.5],[5.0,-6.5],[4.9,-4.6],[4.6,-3.2],[4.2,-2.65],[3.9,-2.5],[.001,-2.5]]).rotateZ(-Math.PI/2),.035);g.scale(1,1,.55);
+ const bu=new THREE.Mesh(g,membM);bu.position.set(0,4.4,PLANE_Z-1.2);gS.add(bu);
+ const az=new THREE.Mesh(new THREE.CylinderGeometry(3.9,3.9,.3,36).rotateZ(Math.PI/2),AZM);az.scale.z=.55;az.position.set(-2.62,4.4,PLANE_Z-1.2);gS.add(az);
+ for(let q=0;q<16;q++){const v=new THREE.Group();v.position.set(-3.9-(q%4)*.9-Math.random()*.15,1.7+Math.floor(q/4)*1.5+Math.random()*.25,PLANE_Z-1.2+(Math.random()-.5)*1.2);
+  const o=new THREE.Mesh(sphG,glass(0xb9ffb0,0xffffff,.16));o.scale.setScalar(.5);v.add(o);
+  for(let k=0;k<5;k++){const d=new THREE.Mesh(dotG,greenM);d.position.set((Math.random()-.5)*.55,(Math.random()-.5)*.55,(Math.random()-.5)*.55);d.scale.setScalar(.11);v.add(d)}gS.add(v)}
+ [[-9.2,6.6,.3],[-10.4,2.4,-.4]].forEach(([x,y,r])=>{const m=new THREE.Mesh(sphG,mitoM);m.scale.set(1.7,.8,.8);m.rotation.z=r;m.position.set(x,y,PLANE_Z-1.2);gS.add(m);
+  for(let k=-2;k<=2;k++){const c=new THREE.Mesh(new THREE.TorusGeometry(.55,.035,6,20),new THREE.MeshBasicMaterial({color:0x7a3a10}));c.rotation.y=Math.PI/2;c.position.set(x+k*.5,y,PLANE_Z-1.2);c.rotation.z=r;gS.add(c)}});
+ for(const sy of [.6,-.6]){const mt=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,14,6).rotateZ(Math.PI/2),new THREE.MeshBasicMaterial({color:0xffb0ff,transparent:true,opacity:.5}));mt.position.set(-15,4.4+sy,PLANE_Z-1.2);gS.add(mt)}
+ [7.9,.9].forEach(y=>{const c=new THREE.Mesh(new THREE.TorusGeometry(.5,.2,10,22,Math.PI*1.5),new THREE.MeshStandardMaterial({color:0xc01840,roughness:.5,emissive:0x400010,emissiveIntensity:.8}));c.position.set(-2.5,y,PLANE_Z);c.rotation.z=Math.PI*.25;gS.add(c)})}
+// terminal postsináptica: cabeza de espina dendrítica con cuello y dendrita
+{const g=organic(lathe([[.001,10.2],[4.0,10.2],[4.9,10.6],[5.7,11.8],[5.9,13.5],[5.5,15.5],[4.4,17.0],[2.8,18.0],[1.5,19.0],[1.35,20],[.001,20]]).rotateZ(-Math.PI/2),.035);g.scale(1,1,.55);
+ const hd=new THREE.Mesh(g,membM);hd.position.set(0,4.4,PLANE_Z-1.2);gS.add(hd);
+ const cv=new THREE.CatmullRomCurve3([new THREE.Vector3(19.5,4.4,0),new THREE.Vector3(21.5,2,0),new THREE.Vector3(22.8,-1,0),new THREE.Vector3(23.5,-4,0)]);
+ const tg=new THREE.TubeGeometry(cv,40,1.35,16,false);tg.scale(1,1,.55);const nk=new THREE.Mesh(tg,membM);nk.position.z=PLANE_Z-1.2;gS.add(nk);
+ const dd=new THREE.Mesh(new THREE.CylinderGeometry(3.4,3.4,36,28).rotateZ(Math.PI/2),membM);dd.scale.z=.55;dd.position.set(26,-6.5,PLANE_Z-1.2);gS.add(dd);
+ const pd=new THREE.Mesh(new THREE.CylinderGeometry(4.0,4.0,.35,36).rotateZ(Math.PI/2),AZM);pd.scale.z=.55;pd.position.set(10.3,4.4,PLANE_Z-1.2);gS.add(pd)}
+const recs=[],hoopPos=[];
+[.9,2.65,4.4,6.15,7.9].forEach((y,k)=>{const dy=y-4.4,ex=10.4,hx=ex-1.55,g=new THREE.Group();g.position.set(0,0,PLANE_Z);
+ const st=new THREE.Mesh(new THREE.CylinderGeometry(.11,.15,1.05,12).rotateZ(Math.PI/2),darkM);st.position.set(ex-.5,y,0);g.add(st);
+ for(const sg of [-1,1]){const pr=new THREE.Mesh(new THREE.CylinderGeometry(.09,.1,.6,10),darkM);pr.position.set(ex-1.15,y+sg*.2,0);pr.rotation.z=sg*.55;g.add(pr)}
+ const hm=new THREE.MeshBasicMaterial({color:0x5fe4ff,fog:false}),h=new THREE.Mesh(new THREE.TorusGeometry(.72,.06,16,48).rotateY(Math.PI/2),hm);h.position.set(hx,y,0);g.add(h);
+ const hg=glow(0x5fe4ff,2.6,.5);hg.position.set(hx,y,0);g.add(hg);
+ const gf=new THREE.Mesh(new THREE.CircleGeometry(.95,32).rotateY(Math.PI/2),new THREE.MeshBasicMaterial({map:GT,color:0x5fe4ff,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,opacity:.35,fog:false}));gf.position.set(hx+.05,y,0);g.add(gf);
+ const lb=mkPanel(1.9,.46,640,154);lb.position.set(ex+2.3,y,3.3);g.add(lb);gS.add(g);recs.push({g,hm,hg,gf,lb});hoopPos.push(new THREE.Vector3(hx,y,PLANE_Z))});
+// neurotransmisores flotando en la hendidura
+for(let i=0;i<30;i++){const d=new THREE.Mesh(dotG,greenM);d.scale.setScalar(.14+Math.random()*.08);const x=-1.4+Math.random()*9,y=.6+Math.random()*8;d.position.set(x,y,PLANE_Z+(Math.random()-.5)*3);d.userData={x:d.position.x,y,p:Math.random()*6};gS.add(d);floatIs.push(d)}
+// cañón en la membrana presináptica
+const cannon=new THREE.Group();cannon.position.set(-2.7,4.4,PLANE_Z);gS.add(cannon);
+const steel=new THREE.MeshStandardMaterial({color:0x6d86b8,metalness:.9,roughness:.28,envMapIntensity:1.3,emissive:0x0d2250,emissiveIntensity:.5});
+const pivot=new THREE.Mesh(new THREE.SphereGeometry(.42,28,20),steel);cannon.add(pivot);
+const cves=new THREE.Mesh(sphG,glass(0xb9ffb0,0xffffff,.2));cves.scale.setScalar(.85);cannon.add(cves);
+const barrel=new THREE.Group();cannon.add(barrel);
+const bar=new THREE.Mesh(new THREE.CylinderGeometry(.24,.3,1.7,28).rotateX(Math.PI/2),steel);bar.position.z=.7;barrel.add(bar);
+for(const z of [.25,1.35]){const r=new THREE.Mesh(new THREE.TorusGeometry(.3,.045,12,36),new THREE.MeshBasicMaterial({color:0x5fe4ff}));r.position.z=z;barrel.add(r)}
+const muzzleG=glow(0xff4fd8,1.9,.8);muzzleG.position.z=1.6;barrel.add(muzzleG);
+const cLight=new THREE.PointLight(0xff4fd8,1.1,12,1.6);cLight.position.set(0,-1,.5);cannon.add(cLight);
+// letreros de zona (fase 3)
+const zl=[['pre',0,0xe6b3ff],['cle',0,0x9ff0ff],['pos',0,0xffd1a0]].map(([k,y,c])=>{const m=mkPanel(3.5,.72,1050,216);m.position.set(k==='pre'?-8:k==='cle'?3.5:17,9.6,PLANE_Z+3);m.userData={k,c};gS.add(m);return m});
+const brk=new THREE.Mesh(new THREE.BoxGeometry(.05,7.4,.05),new THREE.MeshBasicMaterial({color:0xcfefff,transparent:true,opacity:.45,fog:false}));brk.position.set(7.4,4.1,-12.4);brk.visible=false;gS.add(brk);
+// puntería: retícula, trayectoria y estela
+const reticle=new THREE.Mesh(new THREE.RingGeometry(.5,.62,40),new THREE.MeshBasicMaterial({color:0xff4fd8,transparent:true,opacity:.95,depthWrite:false,depthTest:false,fog:false}));reticle.renderOrder=8;reticle.visible=false;gS.add(reticle);
+const prevG=new THREE.BufferGeometry();prevG.setAttribute('position',new THREE.BufferAttribute(new Float32Array(30*3),3));
+const prevP=new THREE.Points(prevG,new THREE.PointsMaterial({map:GT,color:0xffffff,size:.2,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.85,fog:false}));prevP.frustumCulled=false;prevP.visible=false;gS.add(prevP);
+const TR=90,trG=new THREE.BufferGeometry(),trA=new Float32Array(TR*3).fill(-999);trG.setAttribute('position',new THREE.BufferAttribute(trA,3));
+const trP=new THREE.Points(trG,new THREE.PointsMaterial({map:GT,color:0xffffff,size:.34,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.95,fog:false}));trP.frustumCulled=false;gS.add(trP);let trI=0;
+const bursts=[];
+function burst(pos,c,n,spd){const p=new Float32Array(n*3),v=[];for(let i=0;i<n;i++){p[i*3]=pos.x;p[i*3+1]=pos.y;p[i*3+2]=pos.z;v.push(new THREE.Vector3(Math.random()-.5,Math.random()*.9,Math.random()-.5).normalize().multiplyScalar(spd*(.4+Math.random())))}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));const o=new THREE.Points(g,new THREE.PointsMaterial({map:GT,color:c,size:.3,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:1,fog:false}));o.frustumCulled=false;scene.add(o);bursts.push({o,v,t:0})}
+
+
+// ---------- membrana de la vesícula (todo ocurre dentro)
+function mkShell(par,cx,cy,cz,R,np){const g=new THREE.Group();g.position.set(cx,cy,cz);
+ g.add(new THREE.Mesh(new THREE.SphereGeometry(R,48,32),new THREE.MeshBasicMaterial({color:0x7b6cff,transparent:true,opacity:.09,side:THREE.BackSide,depthWrite:false,fog:false})));
+ g.add(new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(R*.995,3)),new THREE.LineBasicMaterial({color:0x9fb4ff,transparent:true,opacity:.11,blending:THREE.AdditiveBlending,depthWrite:false,fog:false})));
+ const pg=new THREE.CylinderGeometry(.5,.8,2.4,10),im=new THREE.InstancedMesh(pg,new THREE.MeshStandardMaterial({color:0xff8fe8,emissive:0x7a1f78,emissiveIntensity:.8,roughness:.5,fog:false}),np),o=new THREE.Object3D(),up=new THREE.Vector3(0,1,0);
+ for(let i=0;i<np;i++){const v=new THREE.Vector3(Math.random()-.5,Math.random()*.9-.2,Math.random()-.5).normalize();o.position.copy(v).multiplyScalar(R-.8);o.quaternion.setFromUnitVectors(up,v.clone().negate());o.scale.setScalar(.6+Math.random()*.9);o.updateMatrix();im.setMatrixAt(i,o.matrix)}
+ g.add(im);par.add(g);return g}
+mkShell(gV,0,2,0,19,90);
+
+// ================= interfaz 3D
+const info=mkPanel(3.5,2.2,1050,660),qp=mkPanel(3.6,1.1,1080,330),qo=[0,1,2].map(k=>{const m=mkPanel(3.6,.46,1080,138);m.userData={act:'opt',k};return m}),nextB=mkPanel(2.1,.6,525,150),retryB=mkPanel(2.1,.6,525,150),hint=mkPanel(2.8,.8,840,240);
+nextB.userData={act:'next'};retryB.userData={act:'retry'};
+const UI=[info,qp,...qo,nextB,retryB,hint];UI.forEach(m=>{m.visible=false;scene.add(m)});
+const hideUI=()=>UI.forEach(m=>m.visible=false);
+const at=(m,x,y,z,s)=>{m.position.set(x,y,z);m.scale.setScalar(s||1);m.visible=true};
+
+// patas de la mascota (genéricas)
+function mkPaw(){const g=new THREE.Group(),f=new THREE.MeshStandardMaterial({color:0xe3c9a2,roughness:.95});
+ const p=new THREE.Mesh(new THREE.SphereGeometry(.055,16,12),f);p.scale.set(1,.8,1.3);g.add(p);
+ [-.035,0,.035].forEach(x=>{const q=new THREE.Mesh(new THREE.SphereGeometry(.024,10,8),f);q.position.set(x,.01,-.075);g.add(q)});
+ const pad=new THREE.Mesh(new THREE.SphereGeometry(.028,10,8),new THREE.MeshStandardMaterial({color:0x1a1a22}));pad.position.set(0,-.03,-.01);g.add(pad);
+ const sl=new THREE.Mesh(new THREE.CylinderGeometry(.05,.06,.25,16).rotateX(Math.PI/2),new THREE.MeshStandardMaterial({color:0xf2b200,roughness:.6}));sl.position.z=.17;g.add(sl);
+ const st=new THREE.Mesh(new THREE.CylinderGeometry(.062,.062,.04,16).rotateX(Math.PI/2),new THREE.MeshStandardMaterial({color:0x2a66d9,roughness:.5}));st.position.z=.12;g.add(st);return g}
+const pawD=mkPaw();scene.add(pawD);
+
+// ================= entrada
+const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();ray.camera=camera;
+function updRay(s){if(s&&s!=='m'){s.updateMatrixWorld(true);ray.set(new THREE.Vector3().setFromMatrixPosition(s.matrixWorld),new THREE.Vector3(0,0,-1).transformDirection(s.matrixWorld))}else{camera.updateMatrixWorld(true);ray.setFromCamera(mouse,camera)}}
+const rayDist=p=>{const d=ray.ray.direction,v=p.clone().sub(ray.ray.origin),k=v.dot(d);return k<0?9:v.sub(d.clone().multiplyScalar(k)).length()};
+function press(s){if(!started||grab)return false;aimSrc=s||'m';updRay(s);const O=[];
+ [...qo,nextB,retryB].forEach(m=>m.visible&&O.push(m));
+ if(phase==='door')O.push(pDisc);
+ balls.forEach(b=>{if(b.userData.gone||!b.visible)return;if(phase==='sort'&&!b.userData.placed)O.push(b.userData.hit);if(phase==='pickq'&&b.userData.placed)O.push(b.userData.hit)});
+ const h=ray.intersectObjects(O,false)[0];if(!h)return false;const u=h.object.userData;if(!u||!u.act)return false;
+ if(u.act==='ball'){if(phase==='sort'){grab={o:balls[u.i],s,d:clamp(h.distance,.8,8)};balls[u.i].userData.fall=false;sfx('pick')}else{sfx('ui');startQuiz(u.i)}}
+ else if(u.act==='opt'){sfx('ui');answer(u.k)}else if(u.act==='door')goOut();else if(u.act==='next'){sfx('ui');nextRound()}else if(u.act==='retry'){sfx('ui');setupAim()}return true}
+function release(){if(!grab)return;updRay(grab.s);const b=grab.o,i=b.userData.i;grab=null;let j=-1,m=.75;
+ stands.forEach((s,k)=>{const d=rayDist(s.snap);if(d<m){m=d;j=k}});
+ if(j===i){b.position.copy(stands[i].snap);b.userData.placed=true;placedN++;sfx('place');onPlaced(i);return}
+ if(j>=0){hideUI();at(info,0,2.9,-3.4);info.set(t('wrong'),'','#ff8a8a',60);hud(t('wrong'));sfx('bad')}
+ b.userData.fall=true;b.userData.vy=0}
+function setMouse(e){mouse.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1)}
+cvs.addEventListener('pointerdown',e=>{if(renderer.xr.isPresenting)return;setMouse(e);down={x:e.clientX,y:e.clientY,m:false};if(!press('m'))look={x:e.clientX,y:e.clientY}});
+addEventListener('pointermove',e=>{setMouse(e);if(look){yaw+=(e.clientX-look.x)*.004;pitch=clamp(pitch+(e.clientY-look.y)*.004,-1.1,1.1);if(down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>6)down.m=true;look={x:e.clientX,y:e.clientY}}});
+addEventListener('pointerup',()=>{if(renderer.xr.isPresenting)return;if(look&&down&&!down.m&&phase==='aim')doFire('m');look=null;down=null;release()});
+cvs.addEventListener('wheel',e=>{if(grab)grab.d=clamp(grab.d*(e.deltaY>0?1.08:.93),.8,8)},{passive:true});
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='a')yaw+=.08;if(e.key==='ArrowRight'||e.key==='d')yaw-=.08;if(e.key===' '&&phase==='aim')doFire('m')});
+[0,1].forEach(i=>{const c=renderer.xr.getController(i);c.add(mkPaw());
+ c.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3(0,0,-8)]),new THREE.LineBasicMaterial({color:0x5fe4ff})));
+ c.addEventListener('selectstart',()=>{if(!press(c)&&phase==='aim')doFire(c)});c.addEventListener('selectend',()=>{if(grab&&grab.s===c)release()});rig.add(c)});
+
+// ================= flujo del juego
+function fade(cb,color){const f=$('fade');f.style.background=color||'#000';f.style.opacity=1;setTimeout(()=>{cb&&cb();f.style.opacity=0},470)}
+function enter(sc){cur=sc;gV.visible=sc==='V';gS.visible=sc==='S';skyV.visible=sc==='V';skyS.visible=sc==='S';skyL.visible=skyC.visible=false;skyL.material.opacity=skyC.material.opacity=0;
+ scene.fog=sc==='V'?fogV:fogS;scene.environment=sc==='V'?envV:envS;rig.position.set(0,0,0);yaw=0;pitch=0;cpitch=0;fx=null;try{clipV.pause()}catch(e){}}
+function score(){const e=$('score');e.style.display='block';e.textContent=t('sc')+' '+placedN+'/8  ·  '+t('shots')+' '+hits+'/'+shots}
+function startGame(){started=true;if(hasXR)$('vr').style.display='block';
+ stands.forEach((s,i)=>s.l.set(nm(i),'',css(col(i)),38));doorSign.set(t('vs'),'','#9ff0ff',84);
+ zl[0].set(t('pre'),'','#e6b3ff',56);zl[1].set(t('cle'),'','#9ff0ff',56);zl[2].set(t('pos'),'','#ffd1a0',56);
+ fade(()=>{enter('V');phase='sort';hideUI();at(info,0,2.9,-3.4);info.set(t('vs'),t('sort'),'#9ff0ff',60);hud(t('sort')+'\n'+t('how'));say(t('sort'));score()})}
+function onPlaced(i){hideUI();at(info,0,2.85,-3.4);info.set(nm(i),inf(i),css(col(i)),58);say(nm(i)+'. '+inf(i));score();
+ if(placedN===8){phase='pickq';setTimeout(()=>{if(phase==='pickq'){info.set(t('vs'),t('done'),'#9ff0ff',60);hud(t('done'));say(t('done'))}},6500)}}
+function startQuiz(i){qi=i;qn=0;showQ()}
+function showQ(bad){hideUI();const W=s=>s.toLowerCase().split(/[^a-záéíóúñ]+/).filter(w=>w.length>4),own=new Set(W(fn(qi).join(' '))),pool=[];
+ D.forEach((_,j)=>{if(j!==qi)fn(j).forEach(f=>{if(!W(f).some(w=>own.has(w)))pool.push(f)})});pool.sort(()=>Math.random()-.5);
+ opts=[{x:fn(qi)[qn],ok:1},{x:pool[0]},{x:pool[1]}].sort(()=>Math.random()-.5);
+ at(qp,0,2.75,-2.8);qp.set(nm(qi)+'   '+(qn+1)+'/3',(bad?t('bad')+' ':'')+t('q')+' '+nm(qi)+'?',css(col(qi)),48);
+ opts.forEach((o,k)=>{at(qo[k],0,1.85-k*.55,-2.8);qo[k].set(o.x,'',css(col(qi)),34)});hud(t('q')+' '+nm(qi)+'?')}
+function answer(k){if(!opts[k].ok){sfx('bad');qn=0;showQ(1);return}qn++;if(qn<3){sfx('place');showQ();return}
+ hideUI();doorOpen=true;phase='door';sfx('hit');at(info,0,2.8,-3.4);info.set(nm(qi),t('win'),css(col(qi)),60);hud(t('win'));say(t('win'))}
+function goOut(){doorOpen=false;sfx('fire');fade(()=>{enter('S');setupAim()},'#ffd9f6')}
+function setupAim(){hideUI();flight=null;landMsg=null;phase='aim';yaw=0;cpitch=pitch=-.08;enter('S');pitch=cpitch=-.08;rig.position.set(3,renderer.xr.isPresenting?SY-1.4:SY,2);
+ names=[0,1,2,3,4,5,6,7].filter(i=>i!==qi).sort(()=>Math.random()-.5).slice(0,4);names.splice(Math.floor(Math.random()*5),0,qi);
+ recs.forEach((r,k)=>{r.lb.set(t('recep')+' '+nm(names[k]),'','#9ff0ff',42);r.hm.color.setHex(0x5fe4ff);r.hg.material.color.setHex(0x5fe4ff);r.gf.material.color.setHex(0x5fe4ff)});
+ const b=balls[qi];b.visible=true;b.scale.setScalar(1.25);gS.add(b);b.userData.fall=false;b.userData.placed=false;
+ muzzleG.material.color.setHex(col(qi));cLight.color.setHex(col(qi));
+ at(hint,3.5,7.6,PLANE_Z+2,1.7);hint.set(nm(qi),t('aim')+' '+nm(qi),css(col(qi)),52);
+ hud(t('vs')+' · '+t('aim')+' '+nm(qi)+'\n'+t('aimHow'));say(t('aim')+' '+nm(qi));score();
+ for(let i=0;i<TR;i++){trA[i*3]=trA[i*3+1]=trA[i*3+2]=-999}trG.attributes.position.needsUpdate=true;trP.material.color.setHex(col(qi))}
+const aim=new THREE.Vector3(0,HOOP_Y,PLANE_Z),mz=new THREE.Vector3();
+function muzzlePos(){barrel.updateMatrixWorld(true);return barrel.localToWorld(mz.set(0,0,1.75))}
+function doFire(src){if(phase!=='aim')return;phase='fly';shots++;score();sfx('fire');hint.visible=false;reticle.visible=prevP.visible=false;
+ const s=muzzlePos().clone(),T=aim.clone();T.x+=(Math.random()-.5)*.5;T.y+=(Math.random()-.5)*.25;const FT=1.1,G=-2.5;
+ flight={p:s,v:new THREE.Vector3((T.x-s.x)/FT,(T.y-s.y)/FT-.5*G*FT,(T.z-s.z)/FT),t:0,G};hud(t('fly'));burst(s,col(qi),24,3)}
+function land(ok,k,wrongIdx,pos){flight=null;phase='land';landT=2.1;
+ if(ok){hits++;sfx('hit');recs[k].hm.color.setHex(0x7dffb0);recs[k].hg.material.color.setHex(0x7dffb0);recs[k].gf.material.color.setHex(0xff4fd8);burst(hoopPos[k],0xff4fd8,70,4.5);burst(hoopPos[k],0x7ff0ff,50,3);fx={t:0};
+  if(clipOK){try{clipV.currentTime=0;clipV.play().catch(()=>{});skyC.visible=true}catch(e){}}else skyL.visible=true;
+  landMsg=[nm(qi),t('ok').replace('{a}',nm(qi)),css(col(qi)),1]}
+ else if(wrongIdx>=0){sfx('bad');recs[wrongIdx].hm.color.setHex(0xff5a5a);recs[wrongIdx].hg.material.color.setHex(0xff5a5a);burst(hoopPos[wrongIdx],0xff5a5a,40,3);landMsg=[nm(qi),t('wr').replace('{a}',nm(qi)).replace('{b}',nm(names[wrongIdx])),'#ff8a8a',0]}
+ else{sfx('bad');burst(pos,col(qi),40,3);landMsg=[nm(qi),t('miss'),'#ffd166',0]}
+ score()}
+function showResult(){phase='result';hideUI();const oy=cur==='S'?SY-2.2:0,ox=cur==='S'?3:0,oz=cur==='S'?2:0;at(info,ox,2.8+oy,-3.9+oz,1.05);info.set(landMsg[0],landMsg[1],landMsg[2],56);
+ if(landMsg[3]){at(nextB,ox,1.45+oy,-3.7+oz,1.1);nextB.set(t('next'),'','#7dffb0',52,1)}else{at(retryB,ox,1.45+oy,-3.7+oz,1.1);retryB.set(t('retry'),'','#ffd166',52,1)}hud(landMsg[1]);say(landMsg[1])}
+function nextRound(){const i=qi,b=balls[i];doneN++;b.visible=false;b.userData.gone=true;b.scale.setScalar(1);gV.add(b);stands[i].l.set(nm(i)+' ✓','',css(col(i)),38);hideUI();
+ fade(()=>{enter('V');if(doneN===8){phase='end';at(info,0,2.8,-3.4,1.1);info.set(t('end'),'','#ffffff',58);hud(t('end'));say(t('end'))}
+  else{phase='pickq';at(info,0,2.85,-3.4);info.set(t('vs'),t('done'),'#9ff0ff',60);hud(t('done'))}score()})}
+
+// ================= bucle
+const tmpV=new THREE.Vector3();
+renderer.setAnimationLoop(now=>{const dt=Math.min((now-last)/1000,.05);last=now;tt+=dt;const xr=renderer.xr.isPresenting;
+ glassMats.forEach(m=>{m.uniforms.uT.value=tt});portalMat.uniforms.uT.value=tt;
+ if(started){
+  const top=false;
+  if(!xr){cpitch=lerp(cpitch,top?-.5:pitch,Math.min(1,dt*3));rig.position.y=lerp(rig.position.y,top?6.9:(cur==='S'?SY:0),Math.min(1,dt*2.2));rig.position.x=lerp(rig.position.x,cur==='S'?3:0,Math.min(1,dt*3));rig.position.z=lerp(rig.position.z,cur==='S'?2:0,Math.min(1,dt*3));camera.rotation.set(cpitch,yaw,0,'YXZ');
+   updRay('m');const d=ray.ray.direction;pawD.visible=!top;pawD.position.copy(ray.ray.origin).addScaledVector(d,.85);pawD.position.y-=.18;pawD.lookAt(tmpV.copy(pawD.position).sub(d))}else pawD.visible=false;
+  if(grab){updRay(grab.s);const p=grab.o.position;p.copy(ray.ray.origin).addScaledVector(ray.ray.direction,grab.d);if(p.y<.25)p.y=.25;const r=Math.hypot(p.x,p.z);if(r>7){p.x*=7/r;p.z*=7/r}}
+  stands.forEach((s,k)=>{let o=.35;if(grab&&k===grab.o.userData.i)o=.6+.3*Math.sin(tt*5)+(rayDist(s.snap)<.5?.4:0);s.gf.material.opacity=o});
+  if(cur==='V'){
+   balls.forEach(b=>{const u=b.userData;if(u.gone)return;if(u.fall){u.vy-=9*dt;b.position.y+=u.vy*dt;if(b.position.y<=.34){b.position.y=.34;u.fall=false}}else if(!u.placed&&!(grab&&grab.o===b)&&u.home){b.position.y=u.home.y+Math.sin(tt*1.6+u.i)*.05}b.rotation.y+=dt*.5});
+   floaters.forEach(f=>{const u=f.userData;f.position.set(u.b.x+Math.sin(tt*u.s+u.p)*.5,u.b.y+Math.sin(tt*u.s*1.3+u.p)*.35,u.b.z+Math.cos(tt*u.s+u.p)*.5)});
+   dV1.rotation.y+=dt*.02;dV2.rotation.y-=dt*.015;skyV.rotation.y=-Math.PI/2+tt*.004;
+   const k=doorOpen?1:.35;portalMat.uniforms.uK.value=lerp(portalMat.uniforms.uK.value,doorOpen?1.15+.2*Math.sin(tt*5):k,Math.min(1,dt*4));pHalo.material.opacity=doorOpen?.9:.35;pLight.intensity=doorOpen?2.2:.6;pRing.scale.setScalar(1+(doorOpen?.03*Math.sin(tt*6):0))}
+  if(cur==='S'){
+   dS1.rotation.y+=dt*.02;dS2.rotation.y-=dt*.015;
+   recs.forEach((r,k)=>{r.hg.material.opacity=.4+.15*Math.sin(tt*3+k)});floatIs.forEach(g=>{g.position.y=g.userData.y+Math.sin(tt*.6+g.userData.p)*.25;g.position.x=g.userData.x+Math.cos(tt*.5+g.userData.p)*.3});
+   if(phase==='aim'){updRay(aimSrc);const d=ray.ray.direction,o=ray.ray.origin;if(d.z<-.02){const kk=(PLANE_Z-o.z)/d.z;{const yy=clamp(o.y+d.y*kk,.5,8.4);let bk=0;hoopPos.forEach((h,q)=>{if(Math.abs(h.y-yy)<Math.abs(hoopPos[bk].y-yy))bk=q});aim.set(hoopPos[bk].x,yy,PLANE_Z)}}
+    const m=muzzlePos();barrel.lookAt(tmpV.set(aim.x,aim.y+.7,aim.z));const b=balls[qi];b.position.copy(muzzlePos());b.rotation.y+=dt;
+    reticle.visible=true;reticle.position.copy(aim);reticle.lookAt(camera.getWorldPosition(tmpV));
+    const s=muzzlePos(),FT=1.1,G=-2.5,vx=(aim.x-s.x)/FT,vy=(aim.y-s.y)/FT-.5*G*FT,vz=(aim.z-s.z)/FT,pa=prevG.attributes.position.array;
+    for(let i=0;i<30;i++){const q=i/29*FT;pa[i*3]=s.x+vx*q;pa[i*3+1]=s.y+vy*q+.5*G*q*q;pa[i*3+2]=s.z+vz*q}prevG.attributes.position.needsUpdate=true;prevP.visible=true}
+   if(phase==='fly'&&flight){flight.t+=dt;flight.v.y+=flight.G*dt;flight.p.addScaledVector(flight.v,dt);const b=balls[qi];b.position.copy(flight.p);b.rotation.y+=dt*6;
+    trA[trI*3]=flight.p.x;trA[trI*3+1]=flight.p.y;trA[trI*3+2]=flight.p.z;trI=(trI+1)%TR;trG.attributes.position.needsUpdate=true;
+    let hitK=-1;hoopPos.forEach((h,k)=>{if(hitK<0&&flight.p.distanceTo(h)<.85)hitK=k});
+    if(hitK>=0)land(names[hitK]===qi,hitK,names[hitK]===qi?-1:hitK,flight.p);
+    else if(flight.p.y<-3||flight.p.x>10.6||flight.t>4.5)land(false,-1,-1,tmpV.set(flight.p.x,Math.max(flight.p.y,-3),flight.p.z).clone())}
+   if(phase==='land'){landT-=dt;if(landT<=0)showResult()}
+   if(fx){fx.t+=dt;const a=Math.sin(Math.min(1,fx.t/3.1)*Math.PI);skyC.material.opacity=skyC.visible?a:0;skyL.material.opacity=skyL.visible?a*.9:0;if(fx.t>3.2){skyC.visible=skyL.visible=false;fx=null;try{clipV.pause()}catch(e){}}}}
+  for(let i=bursts.length-1;i>=0;i--){const bu=bursts[i];bu.t+=dt;const pa=bu.o.geometry.attributes.position.array;for(let k=0;k<bu.v.length;k++){bu.v[k].y-=2.2*dt;pa[k*3]+=bu.v[k].x*dt;pa[k*3+1]+=bu.v[k].y*dt;pa[k*3+2]+=bu.v[k].z*dt}bu.o.geometry.attributes.position.needsUpdate=true;bu.o.material.opacity=Math.max(0,1-bu.t/1.5);if(bu.t>1.5){scene.remove(bu.o);bu.o.geometry.dispose();bu.o.material.dispose();bursts.splice(i,1)}}
+ }
+ renderer.render(scene,camera)});
+
+// ================= introducción (video) → idioma → juego
+function show(id){document.querySelectorAll('.sc').forEach(e=>e.classList.toggle('on',e.id===id))}
+const iv=$('iv');let introDone=false;
+// ---- intro: A (portada → COMENZAR) y B (escenas). Las voces ya van dentro del video B.
+const ivb=$('ivb'),ip=$('ip'),ic=$('ic'),skip=$('skip'),icap=$('icap'),MT='<b class="m">MONTY:</b> ',TG='<b class="t">TIGRES:</b> ';
+const CAPS=[[.9,9.95,MT+'En este capítulo abordaremos el concepto de la sinapsis, pero antes conviene saber qué son los neurotransmisores. Los neurotransmisores son…'],
+ [12.0,14.4,TG+'Son el mensaje que el cuerpo utiliza'],
+ [26.2,35.45,TG+'Los neurotransmisores son el mensaje que el cuerpo utiliza para transportar señales de una neurona a otra, formando la base del funcionamiento del cerebro.'],
+ [36.4,52.95,TG+'Es como el balón que un jugador le pasa a otro con la finalidad de generar un gol. Bueno, aquí el "gol" es transmitir una señal química de una neurona a otra para que el cuerpo reaccione, piense, sienta o se mueva. A ese proceso se le conoce como <b>sinapsis química</b>.'],
+ [53.4,56.7,MT+'¿Sinapsis? ¿Qué es una sinapsis?']];
+// botones = zonas del propio video (fracciones del cuadro 16:9)
+function hot(el,cx,cy,w,h){const W=innerWidth,H=innerHeight,r=16/9;let vw=W,vh=W/r;if(vh>H){vh=H;vw=H*r}const x0=(W-vw)/2,y0=(H-vh)/2;
+ el.style.left=(x0+(cx-w/2)*vw)+'px';el.style.top=(y0+(cy-h/2)*vh)+'px';el.style.width=w*vw+'px';el.style.height=h*vh+'px'}
+const placeHot=()=>{hot(ip,.5,.5,.14,.25);hot(ic,.502,.75,.24,.1)};placeHot();addEventListener('resize',placeHot);
+let capK=-2,stage=0,raf=0;
+function capLoop(){if(introDone)return;raf=requestAnimationFrame(capLoop);if(stage!==2)return;const t=ivb.currentTime;let k=-1;CAPS.forEach((c,x)=>{if(t>=c[0]&&t<c[1])k=x});
+ if(k!==capK){capK=k;icap.innerHTML=k>=0?CAPS[k][2]:'';icap.className=k>=0?'v':''}}
+// música de la portada (archivo propio, 35 s en bucle): suena desde el play hasta que empiezan las escenas
+const bgm=$('bgm');let bgmFade=0;
+function bgmOn(){try{clearInterval(bgmFade);bgm.volume=.85;bgm.currentTime=0;const p=bgm.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+function bgmOff(){try{clearInterval(bgmFade);bgmFade=setInterval(()=>{const v=bgm.volume-.06;if(v<=0){bgm.volume=0;bgm.pause();clearInterval(bgmFade)}else bgm.volume=v},60)}catch(e){}}
+function toLang(){if(introDone)return;introDone=true;bgmOff();try{iv.pause();ivb.pause()}catch(e){}icap.className='';show('lang');showVR()}
+ip.onclick=()=>{ip.style.display='none';skip.style.display='block';stage=1;bgmOn();const p=iv.play();if(p&&p.catch)p.catch(()=>toLang());try{ivb.load()}catch(e){}capLoop()};
+iv.addEventListener('ended',()=>{if(stage===1){stage=1.5;ic.style.display='block';try{ic.focus()}catch(e){}}});
+ic.onclick=()=>{if(stage!==1.5)return;ic.style.display='none';stage=2;bgmOff();ivb.style.display='block';const p=ivb.play();if(p&&p.catch)p.catch(()=>toLang());setTimeout(()=>{iv.style.display='none'},400)};
+ivb.addEventListener('ended',toLang);
+skip.onclick=toLang;iv.addEventListener('error',()=>{ip.onclick=toLang});
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{L=b.dataset.l;show('');startGame();try{clipV.load()}catch(e){}});
+function showVR(){if(hasXR)$('vr').style.display='block'}
+if(navigator.xr)navigator.xr.isSessionSupported('immersive-vr').then(ok=>{hasXR=ok;if(ok&&(introDone||started))showVR()}).catch(()=>{});
+$('vr').onclick=async()=>{try{if(!started){introDone=true;try{iv.pause();ivb.pause()}catch(e){}icap.className='';show('');startGame()}
+ const s=await navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor','bounded-floor']});
+ s.addEventListener('end',()=>{$('hud').style.display='';$('vr').style.display='block'});
+ renderer.xr.setSession(s);$('hud').style.display='none';$('vr').style.display='none';
+ setTimeout(()=>{if(cur==='S')rig.position.set(3,SY-1.4,2);else rig.position.set(0,0,0)},300)}catch(e){$('vr').textContent='VR no disponible aquí: abre el enlace directo en el navegador de tus lentes';$('vr').style.display='block'}};
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+</script></body></html>
+
+</body></html>

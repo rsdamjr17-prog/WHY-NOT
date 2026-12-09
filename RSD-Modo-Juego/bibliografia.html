@@ -1,0 +1,369 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Bibliografía RSD</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: sitio web — barra superior fija, portada en dos columnas, mosaico de temas, menú lateral fijo + tarjetas de fuentes, pie de página */
+/* Un solo tema a propósito: papel beige, café y tinta azul del documento original */
+:root{
+  --paper:#daccc1; --paper-2:#e4d8ce; --card:#f2e9e0; --ink:#29415f; --ink-soft:#56657c; --line:#c4a895;
+  --brown:#5c2a1e; --brown-2:#7a3c2c; --cream:#f6ede4; --gold:#dfae2e;
+  --serif:"Lora",Georgia,"Times New Roman",serif; --sans:"Poppins",system-ui,sans-serif;
+  --nav-h:64px; color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 16px + env(safe-area-inset-top,0px))}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:16px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--brown)}
+a{color:inherit}
+.container{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+
+/* Barra superior */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--brown);color:var(--cream);box-shadow:0 1px 0 rgba(0,0,0,.15)}
+.nav .container{height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+.logo{width:38px;height:38px;border:1px solid #c79a83;display:grid;place-items:center;font:600 13px var(--sans);letter-spacing:.06em;flex:none}
+.brand b{display:block;font:500 17px var(--serif);letter-spacing:.14em;line-height:1.1}
+.brand small{display:block;font:500 10px var(--sans);letter-spacing:.2em;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.links{display:flex;gap:4px}
+.links a{font:500 13px var(--sans);text-decoration:none;padding:8px 14px;border-radius:6px;letter-spacing:.03em}
+.links a:hover,.links a:focus-visible{background:rgba(255,255,255,.1);outline:none}
+.burger{display:none;background:none;border:1px solid rgba(255,255,255,.35);color:var(--cream);border-radius:6px;width:40px;height:40px;cursor:pointer}
+.burger svg{width:20px;height:20px}
+.drawer{display:none}
+
+/* Portada */
+.hero{padding-block:clamp(36px,7vw,80px) clamp(28px,5vw,56px)}
+.hero .container{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.eyebrow{font:600 12px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--brown-2);margin:0 0 14px}
+.hero h1{margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(44px,8vw,86px);line-height:1;letter-spacing:.06em;color:var(--brown);text-wrap:balance}
+.lede{font-size:clamp(17px,2vw,19px);max-width:52ch;margin:20px 0 0;color:var(--ink)}
+.by{display:flex;align-items:center;gap:12px;margin:18px 0 0;font:500 13px var(--sans);letter-spacing:.18em;color:var(--brown-2)}
+.by::before{content:"";width:36px;height:1px;background:var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:28px;max-width:560px}
+.stats div{background:var(--paper-2);padding:12px 14px}
+.stats b{display:block;font:600 26px var(--sans);color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.1}
+.stats span{font:500 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 14px var(--sans);text-decoration:none;padding:12px 20px;border-radius:8px;border:1px solid var(--brown);cursor:pointer}
+.btn.primary{background:var(--brown);color:var(--cream)}
+.btn.primary:hover{background:var(--brown-2)}
+.btn.ghost{background:transparent;color:var(--brown)}
+.btn.ghost:hover{background:rgba(92,42,30,.08)}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.art{border:1.5px solid var(--ink);padding:9px}
+.art-in{border:1px solid var(--line);background:var(--paper-2);padding:clamp(18px,3vw,30px);display:flex;flex-direction:column;align-items:center;gap:14px}
+.art img{width:100%;max-width:340px;height:auto;display:block}
+.art p{margin:0;font:500 11px var(--sans);letter-spacing:.24em;color:var(--brown)}
+
+/* Encabezado de sección del sitio */
+.block{padding-block:clamp(36px,6vw,64px)}
+.block.alt{background:var(--paper-2);border-block:1px solid var(--line)}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:26px}
+.head h2{margin:0;font:500 clamp(26px,4vw,38px) var(--serif);letter-spacing:.04em;color:var(--brown)}
+.head p{margin:0;color:var(--ink-soft);max-width:52ch}
+.wave{display:block;width:120px;height:14px;color:var(--brown-2);margin-bottom:10px}
+
+/* Mosaico de temas */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:14px}
+.tile{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:26px;min-height:150px;padding:18px 18px 16px;text-decoration:none;background:var(--b);color:var(--fg);border-radius:4px;overflow:hidden;transition:transform .18s,box-shadow .18s}
+.tile::after{content:"";position:absolute;inset:6px;border:1px solid color-mix(in srgb,var(--fg) 45%,transparent);pointer-events:none}
+.tile:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(41,65,95,.18)}
+.tile:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.tile .n{font:500 12px var(--sans);letter-spacing:.12em;opacity:.85}
+.tile h3{margin:0;font:500 clamp(16px,1.7vw,19px) var(--serif);letter-spacing:.08em;line-height:1.25;overflow-wrap:anywhere}
+.tile .meta{display:flex;justify-content:space-between;align-items:center;font:500 12px var(--sans);opacity:.9}
+.tile .meta svg{width:16px;height:16px}
+.tile.cream{box-shadow:inset 0 0 0 1px #d9c7a4}
+
+/* Catálogo: menú lateral + resultados */
+.catalog{display:grid;grid-template-columns:260px minmax(0,1fr);gap:36px;align-items:start}
+.side{position:sticky;top:calc(var(--nav-h) + 20px + env(safe-area-inset-top,0px));display:flex;flex-direction:column;gap:22px;max-height:calc(100vh - var(--nav-h) - 40px);overflow:auto;padding-bottom:8px}
+.lbl{font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 8px}
+.search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.search:focus-within{border-color:var(--ink);box-shadow:0 0 0 3px rgba(41,65,95,.12)}
+.search input{flex:1;min-width:0;border:0;background:transparent;font:15px var(--serif);color:var(--ink);outline:none}
+.search svg{width:16px;height:16px;flex:none;color:var(--ink-soft)}
+.types{display:flex;flex-direction:column;gap:2px}
+.type{display:flex;justify-content:space-between;align-items:center;gap:10px;font:500 14px var(--sans);text-align:left;background:none;border:0;border-radius:6px;padding:8px 10px;color:var(--ink);cursor:pointer}
+.type b{font-weight:500;font-size:12px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.type:hover{background:rgba(41,65,95,.07)}
+.type[aria-pressed="true"]{background:var(--ink);color:var(--cream)}
+.type[aria-pressed="true"] b{color:var(--cream);opacity:.8}
+.type:focus-visible,.toc a:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.toc{display:flex;flex-direction:column;gap:1px;list-style:none;margin:0;padding:0}
+.toc a{display:flex;align-items:center;gap:10px;text-decoration:none;font:500 13px var(--sans);letter-spacing:.06em;padding:7px 10px;border-radius:6px;color:var(--ink)}
+.toc a i{width:12px;height:12px;border-radius:3px;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.toc a span{margin-left:auto;font-size:12px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.toc a:hover{background:rgba(41,65,95,.07)}
+.toc a.on{background:var(--card);box-shadow:inset 3px 0 0 var(--brown)}
+.toc li[hidden]{display:none}
+.results{display:flex;flex-direction:column;gap:40px;min-width:0}
+.status{font:500 13px var(--sans);color:var(--ink-soft);margin:-8px 0 0}
+
+/* Sección de resultados */
+.sec{scroll-margin-top:calc(var(--nav-h) + 16px)}
+.sec-head{display:flex;align-items:stretch;gap:0;margin-bottom:16px;background:var(--b);color:var(--fg);border-radius:4px;overflow:hidden}
+.sec-head .cap{display:grid;place-items:center;width:52px;background:var(--cap);flex:none}
+.sec-head .cap svg{width:22px;height:22px}
+.sec-head .t{flex:1;margin:6px;border:1px solid color-mix(in srgb,var(--fg) 50%,transparent);padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px}
+.sec-head h2{margin:0;font:500 clamp(20px,3vw,26px) var(--serif);letter-spacing:.24em}
+.sec-head .c{font:500 12px var(--sans);letter-spacing:.08em;opacity:.85}
+.cards{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.card{background:var(--card);border:1px solid #d6c2b2;border-radius:8px;padding:16px 18px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 14px;transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:var(--line);box-shadow:0 4px 14px rgba(41,65,95,.08)}
+.ico{grid-row:span 3;width:40px;height:40px;border-radius:8px;display:grid;place-items:center;background:var(--paper-2);color:var(--ink)}
+.ico svg{width:18px;height:18px}
+.card.video .ico{background:var(--brown);color:var(--cream)}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font:500 12px var(--sans);color:var(--ink-soft)}
+.top .who{font-weight:600;color:var(--ink);font-size:13.5px}
+.badge{font:600 10.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:4px;background:var(--paper-2);color:var(--ink-soft)}
+.cite{margin:0;font-size:15.5px;color:var(--ink);overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:8px}
+.go{display:inline-flex;align-items:center;gap:7px;font:600 13px var(--sans);text-decoration:none;color:var(--cream);background:var(--ink);padding:8px 14px;border-radius:6px}
+.go:hover{background:var(--brown)}
+.go.vid{background:var(--brown)}
+.go.vid:hover{background:var(--ink)}
+.go svg{width:13px;height:13px;flex:none}
+.go:focus-visible,.url:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.url{font:13px var(--sans);color:var(--ink-soft);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;overflow-wrap:anywhere;min-width:0}
+.url:hover{color:var(--ink)}
+.tag{font:500 12px var(--sans);color:var(--ink-soft);border:1px dashed var(--line);border-radius:6px;padding:6px 12px}
+mark{background:#f0d58a;color:inherit;border-radius:2px;padding:0 1px}
+.empty{text-align:center;padding:48px 16px;border:1px dashed var(--line);border-radius:8px;color:var(--ink-soft)}
+.empty button{margin-top:12px}
+
+/* Pie */
+.foot{background:var(--brown);color:var(--cream);margin-top:clamp(36px,6vw,64px)}
+.foot .container{padding-block:36px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
+.foot b{font:500 15px var(--serif);letter-spacing:.2em}
+.foot p{margin:4px 0 0;font:13px var(--sans);opacity:.8}
+.foot a{font:600 13px var(--sans);text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:6px;padding:9px 14px}
+.foot a:hover{background:rgba(255,255,255,.1)}
+
+/* Móvil */
+@media (max-width:900px){
+  .hero .container{grid-template-columns:minmax(0,1fr)}
+  .art{max-width:420px}
+  .catalog{grid-template-columns:minmax(0,1fr);gap:20px}
+  .side{position:static;max-height:none;overflow:visible;gap:14px}
+  .types{flex-direction:row;flex-wrap:wrap;gap:6px}
+  .type{border:1px solid var(--line);padding:6px 12px;border-radius:999px;font-size:13px}
+  .tocwrap{display:none}
+}
+@media (max-width:720px){
+  .links{display:none}
+  .burger{display:grid;place-items:center}
+  .drawer{display:block;background:var(--brown);border-top:1px solid rgba(255,255,255,.15)}
+  .drawer[hidden]{display:none}
+  .drawer .container{padding-block:8px 14px;display:flex;flex-direction:column}
+  .drawer a{color:var(--cream);text-decoration:none;font:500 15px var(--sans);padding:12px 4px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card{grid-template-columns:minmax(0,1fr);padding:14px}
+  .ico{display:none}
+  .sec-head .cap{width:40px}
+}
+@media (prefers-reduced-motion:no-preference){.go,.type,.btn{transition:background .15s,color .15s}}
+</style>
+
+<header class="nav">
+  <div class="container">
+    <a class="brand" href="#inicio" aria-label="Ir al inicio">
+      <span class="logo">RSD</span>
+      <span><b>BIBLIOGRAFÍA</b><small>REDES SOCIALES DOPAMINÉRGICAS</small></span>
+    </a>
+    <nav class="links" aria-label="Principal">
+      <a href="#inicio">Inicio</a><a href="#temas">Temas</a><a href="#fuentes">Fuentes</a>
+    </nav>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Abrir menú">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <div class="drawer" id="drawer" hidden>
+    <div class="container"><a href="#inicio">Inicio</a><a href="#temas">Temas</a><a href="#fuentes">Fuentes</a></div>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="container">
+    <div>
+      <h1>BIBLIOGRAFÍA</h1>
+      <p class="lede">Todas las fuentes que se consultaron para el proyecto <i>Redes Sociales Dopaminérgicas</i>: artículos científicos, libros, videos y sitios, organizados en diez temas.</p>
+      <p class="by">MANUEL RAMIREZ</p>
+      <div class="cta">
+        <a class="btn primary" href="#temas">Explorar los temas</a>
+        <button class="btn ghost" type="button" id="only-videos">Ver solo videos</button>
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+<section class="block alt" id="temas">
+  <div class="container">
+    <div class="head">
+      <div><svg class="wave" viewBox="0 0 121 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M0.0 7.0 L0.5 6.8 L1.0 6.7 L1.5 6.6 L2.0 6.5 L2.5 6.5 L3.0 6.6 L3.5 6.7 L4.0 6.8 L4.5 7.0 L5.0 7.2 L5.5 7.3 L6.0 7.4 L6.5 7.5 L7.0 7.5 L7.5 7.4 L8.0 7.3 L8.5 7.2 L9.0 7.0 L9.5 6.8 L10.0 6.7 L10.5 6.5 L11.0 6.5 L11.5 6.5 L12.0 6.5 L12.5 6.7 L13.0 6.8 L13.5 7.0 L14.0 7.2 L14.5 7.4 L15.0 7.5 L15.5 7.6 L16.0 7.6 L16.5 7.5 L17.0 7.4 L17.5 7.2 L18.0 7.0 L18.5 6.8 L19.0 6.6 L19.5 6.5 L20.0 6.4 L20.5 6.4 L21.0 6.5 L21.5 6.6 L22.0 6.8 L22.5 7.0 L23.0 7.3 L23.5 7.5 L24.0 7.6 L24.5 7.7 L25.0 7.7 L25.5 7.6 L26.0 7.4 L26.5 7.2 L27.0 7.0 L27.5 6.7 L28.0 6.5 L28.5 6.3 L29.0 6.2 L29.5 6.2 L30.0 6.3 L30.5 6.5 L31.0 6.8 L31.5 7.0 L32.0 7.3 L32.5 7.6 L33.0 7.8 L33.5 7.8 L34.0 7.8 L34.5 7.7 L35.0 7.5 L35.5 7.2 L36.0 6.9 L36.5 6.6 L37.0 6.4 L37.5 6.2 L38.0 6.1 L38.5 6.1 L39.0 6.2 L39.5 6.4 L40.0 6.7 L40.5 7.1 L41.0 7.4 L41.5 7.7 L42.0 7.9 L42.5 8.1 L43.0 8.0 L43.5 7.9 L44.0 7.6 L44.5 7.3 L45.0 6.9 L45.5 6.5 L46.0 6.2 L46.5 5.9 L47.0 5.8 L47.5 5.8 L48.0 6.0 L48.5 6.3 L49.0 6.7 L49.5 7.1 L50.0 7.5 L50.5 7.9 L51.0 8.2 L51.5 8.3 L52.0 8.3 L52.5 8.1 L53.0 7.8 L53.5 7.3 L54.0 6.9 L54.5 6.4 L55.0 6.0 L55.5 5.7 L56.0 5.5 L56.5 5.6 L57.0 5.8 L57.5 6.1 L58.0 6.6 L58.5 7.2 L59.0 7.7 L59.5 8.2 L60.0 8.5 L60.5 8.6 L61.0 8.6 L61.5 8.4 L62.0 7.9 L62.5 7.4 L63.0 6.8 L63.5 6.2 L64.0 5.7 L64.5 5.3 L65.0 5.2 L65.5 5.2 L66.0 5.5 L66.5 6.0 L67.0 6.6 L67.5 7.2 L68.0 7.9 L68.5 8.4 L69.0 8.8 L69.5 9.0 L70.0 8.9 L70.5 8.6 L71.0 8.1 L71.5 7.4 L72.0 6.7 L72.5 6.0 L73.0 5.4 L73.5 5.0 L74.0 4.8 L74.5 4.9 L75.0 5.2 L75.5 5.8 L76.0 6.5 L76.5 7.3 L77.0 8.1 L77.5 8.8 L78.0 9.2 L78.5 9.4 L79.0 9.3 L79.5 8.9 L80.0 8.3 L80.5 7.5 L81.0 6.6 L81.5 5.8 L82.0 5.0 L82.5 4.6 L83.0 4.3 L83.5 4.5 L84.0 4.9 L84.5 5.6 L85.0 6.5 L85.5 7.4 L86.0 8.4 L86.5 9.2 L87.0 9.7 L87.5 9.9 L88.0 9.8 L88.5 9.3 L89.0 8.5 L89.5 7.5 L90.0 6.5 L90.5 5.5 L91.0 4.6 L91.5 4.1 L92.0 3.9 L92.5 4.0 L93.0 4.5 L93.5 5.4 L94.0 6.4 L94.5 7.6 L95.0 8.7 L95.5 9.6 L96.0 10.2 L96.5 10.4 L97.0 10.2 L97.5 9.6 L98.0 8.7 L98.5 7.6 L99.0 6.3 L99.5 5.2 L100.0 4.2 L100.5 3.5 L101.0 3.3 L101.5 3.5 L102.0 4.2 L102.5 5.2 L103.0 6.4 L103.5 7.7 L104.0 9.0 L104.5 10.0 L105.0 10.7 L105.5 11.0 L106.0 10.7 L106.5 10.0 L107.0 8.9 L107.5 7.6 L108.0 6.2 L108.5 4.8 L109.0 3.7 L109.5 3.0 L110.0 2.7 L110.5 3.0 L111.0 3.8 L111.5 4.9 L112.0 6.4 L112.5 7.9 L113.0 9.4 L113.5 10.6 L114.0 11.3 L114.5 11.6 L115.0 11.3 L115.5 10.4 L116.0 9.2 L116.5 7.6 L117.0 6.0 L117.5 4.4 L118.0 3.1 L118.5 2.3 L119.0 2.1 L119.5 2.4 L120.0 3.3"/></svg><h2>Temas</h2></div>
+    </div>
+    <div class="tiles" id="tiles"></div>
+  </div>
+</section>
+
+<section class="block" id="fuentes" style="padding-bottom:0">
+  <div class="container">
+    <div class="head">
+      <div><svg class="wave" viewBox="0 0 121 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M0.0 7.0 L0.5 6.8 L1.0 6.7 L1.5 6.6 L2.0 6.5 L2.5 6.5 L3.0 6.6 L3.5 6.7 L4.0 6.8 L4.5 7.0 L5.0 7.2 L5.5 7.3 L6.0 7.4 L6.5 7.5 L7.0 7.5 L7.5 7.4 L8.0 7.3 L8.5 7.2 L9.0 7.0 L9.5 6.8 L10.0 6.7 L10.5 6.5 L11.0 6.5 L11.5 6.5 L12.0 6.5 L12.5 6.7 L13.0 6.8 L13.5 7.0 L14.0 7.2 L14.5 7.4 L15.0 7.5 L15.5 7.6 L16.0 7.6 L16.5 7.5 L17.0 7.4 L17.5 7.2 L18.0 7.0 L18.5 6.8 L19.0 6.6 L19.5 6.5 L20.0 6.4 L20.5 6.4 L21.0 6.5 L21.5 6.6 L22.0 6.8 L22.5 7.0 L23.0 7.3 L23.5 7.5 L24.0 7.6 L24.5 7.7 L25.0 7.7 L25.5 7.6 L26.0 7.4 L26.5 7.2 L27.0 7.0 L27.5 6.7 L28.0 6.5 L28.5 6.3 L29.0 6.2 L29.5 6.2 L30.0 6.3 L30.5 6.5 L31.0 6.8 L31.5 7.0 L32.0 7.3 L32.5 7.6 L33.0 7.8 L33.5 7.8 L34.0 7.8 L34.5 7.7 L35.0 7.5 L35.5 7.2 L36.0 6.9 L36.5 6.6 L37.0 6.4 L37.5 6.2 L38.0 6.1 L38.5 6.1 L39.0 6.2 L39.5 6.4 L40.0 6.7 L40.5 7.1 L41.0 7.4 L41.5 7.7 L42.0 7.9 L42.5 8.1 L43.0 8.0 L43.5 7.9 L44.0 7.6 L44.5 7.3 L45.0 6.9 L45.5 6.5 L46.0 6.2 L46.5 5.9 L47.0 5.8 L47.5 5.8 L48.0 6.0 L48.5 6.3 L49.0 6.7 L49.5 7.1 L50.0 7.5 L50.5 7.9 L51.0 8.2 L51.5 8.3 L52.0 8.3 L52.5 8.1 L53.0 7.8 L53.5 7.3 L54.0 6.9 L54.5 6.4 L55.0 6.0 L55.5 5.7 L56.0 5.5 L56.5 5.6 L57.0 5.8 L57.5 6.1 L58.0 6.6 L58.5 7.2 L59.0 7.7 L59.5 8.2 L60.0 8.5 L60.5 8.6 L61.0 8.6 L61.5 8.4 L62.0 7.9 L62.5 7.4 L63.0 6.8 L63.5 6.2 L64.0 5.7 L64.5 5.3 L65.0 5.2 L65.5 5.2 L66.0 5.5 L66.5 6.0 L67.0 6.6 L67.5 7.2 L68.0 7.9 L68.5 8.4 L69.0 8.8 L69.5 9.0 L70.0 8.9 L70.5 8.6 L71.0 8.1 L71.5 7.4 L72.0 6.7 L72.5 6.0 L73.0 5.4 L73.5 5.0 L74.0 4.8 L74.5 4.9 L75.0 5.2 L75.5 5.8 L76.0 6.5 L76.5 7.3 L77.0 8.1 L77.5 8.8 L78.0 9.2 L78.5 9.4 L79.0 9.3 L79.5 8.9 L80.0 8.3 L80.5 7.5 L81.0 6.6 L81.5 5.8 L82.0 5.0 L82.5 4.6 L83.0 4.3 L83.5 4.5 L84.0 4.9 L84.5 5.6 L85.0 6.5 L85.5 7.4 L86.0 8.4 L86.5 9.2 L87.0 9.7 L87.5 9.9 L88.0 9.8 L88.5 9.3 L89.0 8.5 L89.5 7.5 L90.0 6.5 L90.5 5.5 L91.0 4.6 L91.5 4.1 L92.0 3.9 L92.5 4.0 L93.0 4.5 L93.5 5.4 L94.0 6.4 L94.5 7.6 L95.0 8.7 L95.5 9.6 L96.0 10.2 L96.5 10.4 L97.0 10.2 L97.5 9.6 L98.0 8.7 L98.5 7.6 L99.0 6.3 L99.5 5.2 L100.0 4.2 L100.5 3.5 L101.0 3.3 L101.5 3.5 L102.0 4.2 L102.5 5.2 L103.0 6.4 L103.5 7.7 L104.0 9.0 L104.5 10.0 L105.0 10.7 L105.5 11.0 L106.0 10.7 L106.5 10.0 L107.0 8.9 L107.5 7.6 L108.0 6.2 L108.5 4.8 L109.0 3.7 L109.5 3.0 L110.0 2.7 L110.5 3.0 L111.0 3.8 L111.5 4.9 L112.0 6.4 L112.5 7.9 L113.0 9.4 L113.5 10.6 L114.0 11.3 L114.5 11.6 L115.0 11.3 L115.5 10.4 L116.0 9.2 L116.5 7.6 L117.0 6.0 L117.5 4.4 L118.0 3.1 L118.5 2.3 L119.0 2.1 L119.5 2.4 L120.0 3.3"/></svg><h2>Fuentes</h2></div>
+    </div>
+    <div class="catalog">
+      <aside class="side" aria-label="Filtros">
+        <div>
+          <p class="lbl">Buscar</p>
+          <label class="search" for="q">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+            <input id="q" type="search" placeholder="Ej. dopamina, Han, Ayotzinapa" autocomplete="off">
+          </label>
+        </div>
+        <div>
+          <p class="lbl">Tipo de fuente</p>
+          <div class="types" id="types"></div>
+        </div>
+        <div class="tocwrap">
+          <p class="lbl">Temas</p>
+          <ul class="toc" id="toc"></ul>
+        </div>
+      </aside>
+      <div class="results">
+        <p class="status" id="status" aria-live="polite"></p>
+        <div id="list" style="display:flex;flex-direction:column;gap:40px"></div>
+        <div class="empty" id="empty" hidden>
+          <p style="margin:0">No hay fuentes que coincidan con tu búsqueda.</p>
+          <button class="btn ghost" type="button" id="clear">Quitar filtros</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="container">
+    <div><b>REDES SOCIALES DOPAMINÉRGICAS</b><p>Bibliografía del proyecto · Manuel Ramirez · CBTIS 21</p></div>
+    <a href="#inicio">Volver arriba ↑</a>
+  </div>
+</footer>
+
+<script>
+const DATA=[{"name": "SINAPSIS", "bg": "#29415f", "fg": "#f3e8dc", "orn": null, "refs": [{"t": "Bahena-Trujillo, R., Flores, G., & Arias-Montaño, J. A. (2000). Dopamina: síntesis, liberación y receptores en el sistema nervioso central. <i>Revista Biomédica, 11<\/i>(1), 39–60.", "u": "https://doi.org/10.32776/revbiomed.v11i1.218", "k": "articulo"}, {"t": "Cerebrotes. (2019, 17 de diciembre). <i>Qué son las sinapsis – El diccionario del cerebro<\/i> [Video]. YouTube.", "u": "https://www.youtube.com/watch?v=DEzT_JM6WfY", "k": "video"}, {"t": "Chakroun, K., Mathar, D., Wiehler, A., Ganzer, F., & Peters, J. (2020). Dopaminergic modulation of the exploration/exploitation trade-off in human decision-making. <i>eLife, 9<\/i>, Artículo e51260.", "u": "https://doi.org/10.7554/eLife.51260", "k": "articulo"}, {"t": "Costa, K. M., & Schoenbaum, G. (2022). Dopamine. <i>Current Biology, 32<\/i>(15), R817–R824.", "u": "https://doi.org/10.1016/j.cub.2022.06.060", "k": "articulo"}, {"t": "Duque Parra, J. E., Morales Parra, G., & Duque Parra, C. A. (1997). Las sinapsis. <i>Medicina, 19<\/i>(2).", "u": "https://encolombia.com/medicina/revistas-medicas/academedicina/va-46/lassinapsis/", "k": "articulo"}, {"t": "Educar Portal. (2019, 10 de diciembre). <i>Experiencia 360° | Sinapsis, el cerebro por dentro<\/i> [Video]. YouTube.", "u": "https://www.youtube.com/watch?v=SBia0Zv82VQ", "k": "video"}, {"t": "FisioOnline. (2021, 25 de mayo). <i>SINAPSIS | Qué es, mecanismo de acción, tipos e importancia<\/i> [Video]. YouTube.", "u": "https://www.youtube.com/watch?v=dBtk6MN9eMI", "k": "video"}, {"t": "George Washington University School of Medicine and Health Sciences. (s. f.). <i>Daniel Z. Lieberman<\/i>. Faculty Directory. Recuperado el 8 de agosto de 2026, de", "u": "https://faculty.smhs.gwu.edu/daniel-z-lieberman", "k": "articulo"}, {"t": "Hurtado, M. (2026, 14 de abril). La dopamina: Funciones clave en el cerebro y la motivación. <i>AGS Psicólogos Madrid<\/i>.", "u": "https://www.ags-psicologosmadrid.com/adicciones/la-dopamina/", "k": "articulo"}, {"t": "Kenhub - Aprende Anatomía Humana. (2025, 29 de junio). <i>Sinapsis química y sinapsis eléctrica - Fisiología Fácil | Kenhub<\/i> [Video]. YouTube.", "u": "https://www.youtube.com/watch?v=TNxwcPvXvN8", "k": "video"}, {"t": "Lieberman, D. Z., & Long, M. E. (2021). <i>Dopamina: Cómo una molécula condiciona de quién nos enamoramos, con quién nos acostamos, a quién votamos y qué nos depara el futuro<\/i> (M. E. Santa Coloma, Trad.). Ediciones Península. (Obra original publicada en 2018)", "u": null, "k": "libro"}, {"t": "Luna, K. (Presentadora). (2019, 13 de marzo). <i>The molecule of more—dopamine, with Daniel Lieberman, MD, and Michael Long<\/i> (N.º 76) [Episodio de podcast de audio]. En <i>Speaking of Psychology<\/i>. American Psychological Association.", "u": "https://www.apa.org/news/podcasts/speaking-of-psychology/dopamine", "k": "podcast"}, {"t": "Montagu, K. (1963). Some catechol compounds other than noradrenaline and adrenaline in brains. <i>Biochemical Journal, 86<\/i>(1), 9–11.", "u": "https://doi.org/10.1042/bj0860009", "k": "articulo"}, {"t": "Morales García, J. A. (2022, 11 de abril). Dopamina, el neurotransmisor que nos da la felicidad, pero también nos la quita. <i>BBC News Mundo<\/i>.", "u": "https://www.bbc.com/mundo/noticias-61067620", "k": "articulo"}, {"t": "Naranjo, P. (1946). La sinapsis. <i>Archivos de Criminología, Neuro-Psiquiatría y Disciplinas Conexas, 10<\/i>(37).", "u": null, "k": "articulo"}, {"t": "Platón. (1999). <i>Diálogos VIII: Leyes (Libros I-VI)<\/i> (F. Lisi, Trad.). Gredos. (Obra original publicada ca. 350 a. C.)", "u": null, "k": "libro"}, {"t": "quimica.es. (s. f.). <i>Dopamina<\/i>. Enciclopedia química. Recuperado el 16 de abril de 2026, de", "u": "https://www.quimica.es/enciclopedia/Dopamina.html", "k": "articulo"}]}, {"name": "PENSAMIENTO", "bg": "#dfae2e", "fg": "#1f2f4d", "orn": null, "refs": [{"t": "Camus, A. (2013). <i>El extranjero<\/i>. Debolsillo. (Obra original publicada en 1942)", "u": null, "k": "libro"}, {"t": "Dennis Lastra. (2026, 26 de abril). <i>Episodio n.º 17: Entenderlo todo no cambia tu vida<\/i> [Video]. YouTube.", "u": "https://www.youtube.com/watch?v=hxAso1fhwjA", "k": "video"}, {"t": "Díaz, G. (2024, diciembre). El sistema glinfático. <i>Opción Médica<\/i>, 28–30.", "u": "https://www.opcionmedica.com.uy/wp-content/uploads/2025/01/OPCION-MEDICA-DICIEMBRE-2024-DEF_compressed-28-30.pdf", "k": "articulo"}, {"t": "Farid Dieck. (2024, 17 de junio). <i>The MOVIE We ALL NEEDED TO SEE | Inside Out | Story and Reflections<\/i> [Video]. YouTube.", "u": "https://www.youtube.com/watch?v=RRGieFJQ-HA", "k": "video"}, {"t": "Gallo Fraga, M. (2024, 21 de diciembre). Intensamente: Un viaje a través de las emociones. <i>NeuroClass<\/i>.", "u": "https://neuro-class.com/intensamente-un-viaje-a-traves-de-las-emociones/", "k": "articulo"}, {"t": "Han, B.-C. (2012). <i>La sociedad del cansancio<\/i> (A. Saratxaga Arregi, Trad.). Herder. (Obra original publicada en 2010)", "u": null, "k": "libro"}, {"t": "inconformez. (2026, 12 de febrero). <i>Why do you find it so hard to decide?<\/i> [Video]. YouTube.", "u": "https://www.youtube.com/watch?v=wkK3VXiNPwY", "k": "video"}, {"t": "Red de Universidades Anáhuac. (2025, 14 de abril). ¿Qué es el pensamiento crítico y por qué es clave en tu formación universitaria?", "u": "https://www.anahuac.mx/blog/que-es-el-pensamiento-critico-y-por-que-es-clave-en-tu-formacion-universitaria", "k": "articulo"}, {"t": "Tolstói, L. N. (s. f.). <i>La muerte de Iván Ilich<\/i>. Boek México. (Obra original publicada en 1886)", "u": null, "k": "libro"}]}, {"name": "ENTENDIMIENTO", "bg": "#042c6b", "fg": "#f3e8dc", "orn": "star", "refs": [{"t": "BBC News Mundo. (2018, 9 de abril). <i>Cómo Cambridge Analytica analizó la personalidad de millones de usuarios de Facebook<\/i> [Video]. YouTube.", "u": "https://www.youtube.com/watch?v=7831NGClsrM", "k": "video"}, {"t": "BBC News Mundo. (2018, 20 de marzo). 5 claves para entender el escándalo de Cambridge Analytica que hizo que Facebook perdiera US$37.000 millones en un día. <i>BBC Mundo<\/i>.", "u": "https://www.bbc.com/mundo/noticias-43472797", "k": "articulo"}, {"t": "Berghel, H. (2018). Malice domestic: The Cambridge Analytica dystopia. <i>Computer, 51<\/i>(5), 84–89.", "u": "https://doi.org/10.1109/MC.2018.2381135", "k": "articulo"}, {"t": "Cadwalladr, C., & Graham-Harrison, E. (2018, 17 de marzo). Revealed: 50 million Facebook profiles harvested for Cambridge Analytica in major data breach. <i>The Guardian<\/i>.", "u": "https://www.theguardian.com/news/2018/mar/17/cambridge-analytica-facebook-influence-us-election", "k": "articulo"}, {"t": "Casas Gutiérrez, W. J., & Poveda Celis, J. (s. f.). <i>La era de la microsegmentación<\/i>. Universidad Libre.", "u": "https://repository.unilibre.edu.co/server/api/core/bitstreams/bd0c903c-3e90-4cb8-a9f6-32103a6c3f69/content", "k": "articulo"}, {"t": "Detrás del Enigma. (2026, 29 de mayo). <i>El escándalo que Facebook intentó ocultar | Cambridge Analytica<\/i> [Video]. YouTube.", "u": "https://www.youtube.com/watch?v=alROZURLUdY", "k": "video"}, {"t": "Dieck Docs. (2025, 13 de mayo). <i>El ARMA que manipuló a TODO un PAÍS | Facebook | Documental<\/i> [Video]. YouTube.", "u": "https://www.youtube.com/watch?v=CBYObF-8ljU", "k": "video"}, {"t": "El País. (2018, 6 de abril). Facebook admite que hasta 87 millones de usuarios pudieron verse afectados por el caso Cambridge Analytica.", "u": "https://elpais.com/tecnologia/2018/04/06/actualidad/1523010974_742865.html", "k": "articulo"}, {"t": "Federal Trade Commission. (2019, 18 de diciembre). <i>Cambridge Analytica, LLC, in the matter of<\/i> (Expediente n.º 9383).", "u": "https://www.ftc.gov/legal-library/browse/cases-proceedings/182-3107-cambridge-analytica-llc-matter", "k": "articulo"}, {"t": "Harbath, K., & Fernekes, C. (2023, 16 de marzo). History of the Cambridge Analytica controversy [Historia de la controversia de Cambridge Analytica]. <i>Bipartisan Policy Center<\/i>.", "u": "https://bipartisanpolicy.org/article/cambridge-analytica-controversy/", "k": "articulo"}, {"t": "Isaak, J., & Hanna, M. J. (2018). User data privacy: Facebook, Cambridge Analytica, and privacy protection. <i>Computer, 51<\/i>(8), 56–59.", "u": "https://doi.org/10.1109/MC.2018.3191268", "k": "articulo"}, {"t": "Suau-Gomila, G. (2019). El caso Cambridge Analytica y la investigación mediada por Internet. <i>Question, 1<\/i>(62), e180.", "u": "https://doi.org/10.24215/16696581e180", "k": "articulo"}, {"t": "Téllez Carvajal, E., López Graniel, A. I., & Goche Mata, V. E. (2024). Microsegmentación y manipulación: La urgente regulación de la IA en campañas electorales para la protección de la autonomía de los votantes. <i>Latin American Journal of European Studies, 4<\/i>(2).", "u": "https://doi.org/10.51799/2763-8685v4n2009", "k": "articulo"}]}, {"name": "MOTIVACIÓN", "bg": "#6a906e", "fg": "#f3e8dc", "orn": "turtle", "refs": [{"t": "DiMartino, M. D., & Konietzko, B. (Creadores). (2005–2008). <i>Avatar: La leyenda de Aang<\/i> [Serie de televisión animada]. Nickelodeon Animation Studio.", "u": null, "k": "obra"}, {"t": "Esopo. (2021). La liebre y la tortuga. En <i>Fábulas de Esopo<\/i>. Editorial Gaviota.", "u": null, "k": "libro"}, {"t": "inconformez. (2026, 22 de julio). <i>No estás cansado: estás sobreestimulado<\/i> [Video]. YouTube.", "u": "https://www.youtube.com/watch?v=m3EYr06NwD0", "k": "video"}, {"t": "Iñárritu, A. G. (Director). (2022). <i>Bardo, falsa crónica de unas cuantas verdades<\/i> [Película]. Netflix.", "u": null, "k": "obra"}, {"t": "Juani Pazos. (s. f.). <i>Neymar and wasting your talent<\/i> [Video]. YouTube.", "u": "https://www.youtube.com/watch?v=3e9sEx8eeY4", "k": "video"}, {"t": "Numinosa. (2025, 19 de junio). <i>El frustrante mito del talento<\/i> [Video]. YouTube.", "u": "https://www.youtube.com/watch?v=d42cNbrKHMQ", "k": "video"}, {"t": "obac. (s. f.). <i>La MENTIRA de la Disciplina<\/i> [Video]. YouTube.", "u": "https://www.youtube.com/watch?v=kLhkZrinBdY", "k": "video"}, {"t": "Turienzo, R. (2016). <i>El pequeño libro de la motivación<\/i>. Alienta Editorial.", "u": "https://proassets.planetadelibros.com/usuaris/libros_contenido/arxius/34/33578_EL_PEQUENO_LIBRO_DE_LA_MOTIVACION.pdf", "k": "libro"}]}, {"name": "EXPOSICIÓN", "bg": "#151516", "fg": "#f3e8dc", "orn": null, "refs": [{"t": "Barreiro, A., & Castorina, J. A. (2005). Las creencias en el mundo justo: ¿un invariante cognitivo o una apropiación social? <i>Psicologia da Educação, 21<\/i>.", "u": "https://revistas.pucsp.br/index.php/psicoeduca/article/view/43317", "k": "articulo"}, {"t": "BBC News Mundo. (2024, 24 de febrero). <i>Ayotzinapa: la noche en que desaparecieron 43 estudiantes en México | Documental 1/4<\/i> [Video]. YouTube.", "u": "https://www.youtube.com/watch?v=9EFjawlSi8c", "k": "video"}, {"t": "Carson, R. (2026, 2 de marzo). A 20 años del Caso Cumbres: ¿Qué fue de Diego Santoy y por qué Monterrey no olvida la tragedia de los Peña Coss? <i>Telediario México<\/i>.", "u": "https://www.telediario.mx/comunidad/caso-cumbres-20-anos-diego-santoy-que-paso-libre", "k": "articulo"}, {"t": "Los 12 años de marchas y gritos sin rastro de los 43 estudiantes de Ayotzinapa. (2026, 27 de septiembre). <i>El País<\/i>.", "u": "https://elpais.com/mexico/2026-09-27/los-12-anos-de-marchas-y-gritos-sin-rastro-de-los-43-estudiantes-de-ayotzinapa.html", "k": "articulo"}, {"t": "Domínguez Vela, M. (2016). Violencia de género y victimización secundaria. <i>Revista Digital de Medicina Psicosomática y Psicoterapia, 6<\/i>(1).", "u": "https://www.psicociencias.org/pdf_noticias/Violencia_de_geneo_y_victimizacion_secundaria.pdf", "k": "articulo"}, {"t": "Dostoyevski, F. M. (2002). <i>Crimen y castigo<\/i>. Alianza Editorial. (Obra original publicada en 1866)", "u": null, "k": "libro"}, {"t": "Fusgo. (2026, 22 de abril). <i>Han pasado 4 años y... ¿Qué se sabe de ella? | Caso Debanhi Escobar<\/i> [Video]. YouTube.", "u": "https://www.youtube.com/watch?v=TJjy1CciWog", "k": "video"}, {"t": "Hernández Navarro, L. (2015). Ayotzinapa: el dolor y la esperanza. <i>El Cotidiano<\/i>, (189), 7–17.", "u": "https://www.redalyc.org/pdf/325/32533819002.pdf", "k": "articulo"}, {"t": "Historias Innecesarias. (2025, 21 de septiembre). <i>Historias Innecesarias: Los 43 de Ayotzinapa<\/i> [Video]. YouTube.", "u": "https://www.youtube.com/watch?v=2pZC7znulg4", "k": "video"}, {"t": "History Latinoamérica. (2020, 21 de septiembre). <i>Los días de Ayotzinapa: ¿Cómo fueron los hechos? Parte 1<\/i> [Video]. YouTube.", "u": "https://www.youtube.com/watch?v=LZKgYfJuVh4", "k": "video"}, {"t": "Mexican Lopez. (2026, 2 de octubre). <i>¿Por qué TODOS se burlan de Debanhi?<\/i> [Video]. YouTube.", "u": "https://www.youtube.com/watch?v=e4UaK1lJ-JQ", "k": "video"}, {"t": "N+ Univision. (2023, 9 de enero). Caso Debanhi Escobar: investigan a dos exempleadas del motel donde hallaron el cuerpo de la joven. <i>Univision<\/i>.", "u": "https://www.univision.com/noticias/america-latina/feminicidio-debanhi-escobar-vinculan-proceso-exempleadas-motel-nuevo-leon", "k": "articulo"}, {"t": "Panteón Rococó. (2004). 1993 [Canción]. En <i>Tres veces tres<\/i>. BMG México.", "u": null, "k": "obra"}, {"t": "Ramírez Cerón, G. G., De Los Santos, S. R., & Martínez Medina, L. F. (2024). A dos años del feminicidio de Debanhi Susana Escobar Bazald: Estudio de caso sobre la violencia contra las mujeres en las redes sociales. <i>Revista Publicando, 11<\/i>(42), 30–47.", "u": "https://doi.org/10.51528/rp.vol11.id2414", "k": "articulo"}, {"t": "Zubieta, E., & Barreiro, A. (2006). Percepción social y creencia en el mundo justo: Un estudio con estudiantes argentinos. <i>Revista de Psicología, 24<\/i>(2), 175–196.", "u": null, "k": "articulo"}]}, {"name": "TOLERANCIA", "bg": "#179499", "fg": "#f3e8dc", "orn": null, "refs": [{"t": "Braña Sánchez, A. J., & Moral Jiménez, M. de la V. (2023). Nomofobia y FoMO en el uso del smartphone en jóvenes: El rol de la ansiedad por estar conectado. <i>Health and Addictions / Salud y Drogas, 23<\/i>(1), 117–130.", "u": "https://doi.org/10.21134/haaj.v23i1.707", "k": "articulo"}, {"t": "Café Kyoto. (2023, 21 de mayo). <i>¿Por qué estamos TAN CANSADOS? | La sociedad del cansancio | Byung-Chul Han<\/i> [Video]. YouTube.", "u": "https://www.youtube.com/watch?v=qpsXmgJKwto", "k": "video"}, {"t": "danne. (2026, 20 de febrero). <i>Reinventing yourself is an act of courage<\/i> [Video]. YouTube.", "u": "https://www.youtube.com/watch?v=mLJpDPDKQJs", "k": "video"}, {"t": "Guzmán-Brand, V. A., & Gelvez-García, L. E. (2023). La nomofobia en los adolescentes y el impacto en su salud mental: una revisión sistemática. <i>Revista Argentina de Ciencias del Comportamiento, 15<\/i>(3).", "u": "https://www.scielo.org.ar/scielo.php?pid=S1852-42062023000300012&script=sci_arttext", "k": "articulo"}, {"t": "MIGALA. (2018, 12 de octubre). <i>Cómo te manipulan las redes sociales<\/i> [Video]. YouTube.", "u": "https://www.youtube.com/watch?v=aQJvEfnK8F8", "k": "video"}, {"t": "Moris Dieck. (2026, 30 de agosto). <i>¿Cómo te DESTRUYE la DOPAMINA?<\/i> [Video]. YouTube.", "u": "https://www.youtube.com/watch?v=J7QOKlvxmQA", "k": "video"}, {"t": "Policarpo. (2026, 30 de julio). <i>Sí, es ese maldito teléfono<\/i> [Video]. YouTube.", "u": "https://www.youtube.com/watch?v=8Sx_q5hiLrc", "k": "video"}]}, {"name": "POENAPRAE DIGITAL", "bg": "#64422c", "fg": "#f3e8dc", "orn": null, "refs": [{"t": "Atherion. (2026, 17 de junio). <i>anatomía de una despedida<\/i> [Video]. YouTube.", "u": "https://www.youtube.com/watch?v=f8ni2Yijxuw", "k": "video"}, {"t": "DeChile. (s. f.). Etimología de pre-. En <i>Etimologías de Chile<\/i>. Recuperado el 8 de noviembre de 2026, de", "u": "https://etimologias.dechile.net/?pre", "k": "articulo"}, {"t": "Glosbe. (s. f.). <i>Poena en español - Diccionario latín-español<\/i>. Recuperado el 8 de noviembre de 2026, de", "u": "https://es.glosbe.com/la/es/poena", "k": "articulo"}, {"t": "Indifferent Languages. (s. f.). <i>Traducir del latín al español: poena<\/i>. Recuperado el 8 de noviembre de 2026, de", "u": "https://www.indifferentlanguages.com/es/traducir/latín-español/j7z54", "k": "articulo"}, {"t": "Martínez Ocasio, B. A. (2025). Baile inolvidable [Canción]. En <i>Debí tirar más fotos<\/i>. Rimas Entertainment.", "u": null, "k": "obra"}, {"t": "MIGALA. (2018, 10 de diciembre). <i>¿Qué vas a hacer de tu vida?<\/i> [Video]. YouTube.", "u": "https://www.youtube.com/watch?v=7Zy0Avz6Qtw", "k": "video"}, {"t": "Mira la Historia / Mitologia. (2023, 2 de octubre). <i>Némesis - La Diosa de la Venganza<\/i> [Video]. YouTube.", "u": "https://www.youtube.com/watch?v=DId-Kq97msI", "k": "video"}]}, {"name": "INFOXICACIÓN", "bg": "#c95682", "fg": "#f3e8dc", "orn": null, "refs": [{"t": "Casas-Mas, B. (2014). Infoxicación a través de los medios de comunicación. <i>Ámbitos. Revista Internacional de Comunicación<\/i>, (26).", "u": "http://institucional.us.es/ambitos/", "k": "articulo"}, {"t": "CuriosaMente. (2023, 30 de julio). <i>¿La vida DIGITAL nos está destruyendo?<\/i> [Video]. YouTube.", "u": "https://www.youtube.com/watch?v=mD4p_7wvj1Y", "k": "video"}, {"t": "Firth, J., Torous, J., Stubbs, B., Firth, J. A., Steiner, G. Z., Smith, L., Alvarez-Jimenez, M., Gleeson, J., Vancampfort, D., Armitage, C. J., & Sarris, J. (2019). The “online brain”: How the Internet may be changing our cognition. <i>World Psychiatry, 18<\/i>(2), 119–129.", "u": "https://doi.org/10.1002/wps.20617", "k": "articulo"}, {"t": "Furman, J. (2025, 14 de enero). <i>INFOXICACIÓN: Cuando el Exceso de Información Daña tu SALUD<\/i> [Video]. YouTube.", "u": "https://www.youtube.com/watch?v=_iy1NRkWI9s", "k": "video"}, {"t": "López Veneroni, F. (2021). De la pandemia a la infodemia: el virus de la infoxicación. <i>Revista Mexicana de Ciencias Políticas y Sociales, 66<\/i>(242), 293–315.", "u": "https://doi.org/10.22201/fcpys.2448492xe.2021.242.79330", "k": "articulo"}, {"t": "Villarroel Colque, K. (2015). Infoxicación. <i>Revista de Investigación Scientia, 4<\/i>(1).", "u": "http://www.revistasbolivianas.ciencia.bo/scielo.php?pid=S2313-02292015000100006&script=sci_arttext&tlng=es", "k": "articulo"}]}, {"name": "SWITCHING", "bg": "#72767c", "fg": "#f3e8dc", "orn": null, "refs": [{"t": "American Psychological Association. (2006, 20 de marzo). <i>Multitasking: Switching costs<\/i>.", "u": "https://www.apa.org/topics/research/multitasking", "k": "articulo"}, {"t": "Cerebrotes. (2022, 26 de junio). <i>Multitasking: ¿podemos hacer varias cosas a la vez?<\/i> [Video]. YouTube.", "u": "https://www.youtube.com/watch?v=tGn9BKoL1Do", "k": "video"}, {"t": "DW Documental. (2022, 16 de diciembre). <i>Multitasking - ¿Cuánto se puede hacer al mismo tiempo?<\/i> [Video]. YouTube.", "u": "https://www.youtube.com/watch?v=qGQwvd6bd1I", "k": "video"}, {"t": "Firth, J., Torous, J., Stubbs, B., Firth, J. A., Steiner, G. Z., Smith, L., Alvarez-Jimenez, M., Gleeson, J., Vancampfort, D., Armitage, C. J., & Sarris, J. (2019). The “online brain”: How the Internet may be changing our cognition. <i>World Psychiatry, 18<\/i>(2), 119–129.", "u": "https://doi.org/10.1002/wps.20617", "k": "articulo"}, {"t": "Ravizza, S. M., & Carter, C. S. (2008). Shifting set about task switching: Behavioral and neural evidence for distinct forms of cognitive flexibility. <i>Neuropsychologia, 46<\/i>(12), 2924–2935.", "u": "https://doi.org/10.1016/j.neuropsychologia.2008.06.006", "k": "articulo"}, {"t": "Rogers, R. D., & Monsell, S. (1995). The costs of a predictable switch between simple cognitive tasks. <i>Journal of Experimental Psychology: General, 124<\/i>(2), 207–231.", "u": "https://doi.org/10.1037/0096-3445.124.2.207", "k": "articulo"}]}, {"name": "ANHEDONIA DIGITAL", "bg": "#f3e7cc", "fg": "#29415f", "orn": null, "refs": [{"t": "Bocetos de un Alguien. (2026, 13 de marzo). <i>Anhedonia | ¿Por qué te sientes vacío cuando tienes todo?<\/i> [Video]. YouTube.", "u": "https://www.youtube.com/watch?v=-eksyaBV5EA", "k": "video"}, {"t": "Enlace Psicología. (2023, 18 de agosto). <i>Anhedonia: ¿Qué es y cómo afrontarla?<\/i> [Video]. YouTube.", "u": "https://www.youtube.com/watch?v=eXTD61K6j0c", "k": "video"}, {"t": "Entiende Tu Mente. (2019, 17 de abril). <i>Anhedonia - Podcast 91<\/i> [Video]. YouTube.", "u": "https://www.youtube.com/watch?v=LiFpZ38DJPI", "k": "video"}, {"t": "Fawcett, J., Clark, D. C., Scheftner, W. A., & Gibbons, R. D. (1983). Assessing anhedonia in psychiatric patients: The Pleasure Scale. <i>Archives of General Psychiatry, 40<\/i>(1), 79–84.", "u": "https://doi.org/10.1001/archpsyc.1983.01790010081010", "k": "articulo"}, {"t": "Ho, N., & Sommers, M. (2013). Anhedonia: A concept analysis. <i>Archives of Psychiatric Nursing, 27<\/i>(3), 121–129.", "u": "https://doi.org/10.1016/j.apnu.2013.02.001", "k": "articulo"}, {"t": "Lakhan, S. E. (2025). Hijacked by the feed: Social media neuroengineering-induced digital anhedonia. <i>Cureus, 17<\/i>(4), Artículo e83256.", "u": "https://doi.org/10.7759/cureus.83256", "k": "articulo"}, {"t": "Mundo Singular. (2025, 14 de noviembre). <i>Anhedonia: Cuando empiezas a perder el interés por todo (y cómo solucionarlo)<\/i> [Video]. YouTube.", "u": "https://www.youtube.com/watch?v=SJOYm8vWzAY", "k": "video"}, {"t": "Sapiencia práctica. (2024, 22 de julio). <i>ANHEDONIA: la tragedia del APLANAMIENTO EMOCIONAL<\/i> [Video]. YouTube.", "u": "https://www.youtube.com/watch?v=4jZnSnLuFCE", "k": "video"}, {"t": "Sawg. (2026, 10 de mayo). <i>por qué elegir es tan difícil?<\/i> [Video]. YouTube.", "u": "https://www.youtube.com/watch?v=bqfmXaP_oPI", "k": "video"}, {"t": "Serretti, A. (2023). Anhedonia and depressive disorders. <i>Clinical Psychopharmacology and Neuroscience, 21<\/i>(3), 401–409.", "u": "https://doi.org/10.9758/cpn.23.1086", "k": "articulo"}, {"t": "Snell, R. S. (2019). <i>Snell neuroanatomía clínica<\/i> (8.ª ed.; R. L. Splittgerber, Ed.). Wolters Kluwer.", "u": null, "k": "libro"}]}];
+const KIND={
+  video:{label:'Videos',one:'Video',btn:'Ver video',cls:'vid'},
+  articulo:{label:'Artículos y sitios',one:'Artículo / sitio',btn:'Abrir artículo'},
+  libro:{label:'Libros',one:'Libro',btn:'Abrir libro'},
+  podcast:{label:'Podcast',one:'Podcast',btn:'Escuchar podcast'},
+  obra:{label:'Música, cine y TV',one:'Música / cine / TV',btn:'Abrir'}
+};
+const NOLINK={libro:'Libro impreso · sin enlace',articulo:'Revista impresa · sin enlace',obra:'Obra · sin enlace'};
+const SVG={
+  video:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z" fill="currentColor"/></svg>',
+  articulo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>',
+  libro:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5M8 7h7"/></svg>',
+  podcast:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>',
+  obra:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>',
+  ext:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 2h5v5M14 2L7.5 8.5"/></svg>',
+  arrow:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>'
+};
+const CAPS={
+  star:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f3e8dc" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>',
+  turtle:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="#f3e8dc"><ellipse cx="12" cy="13" rx="6" ry="7"/><circle cx="12" cy="4.2" r="2.2"/><ellipse cx="5.2" cy="9" rx="2" ry="1.4"/><ellipse cx="18.8" cy="9" rx="2" ry="1.4"/><ellipse cx="5.6" cy="18" rx="2" ry="1.4"/><ellipse cx="18.4" cy="18" rx="2" ry="1.4"/><path d="M12 7.5v11M7.5 10.5l9 5M16.5 10.5l-9 5" stroke="#6a906e" stroke-width="1.1"/></svg>'
+};
+const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const plain=h=>h.replace(/<[^>]+>/g,'');
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return u}};
+// Autor y año a partir de la cita APA: "Autor. (2019, ...)."
+function parts(t){
+  const p=plain(t);const m=p.match(/^(.*?)\s*\((\d{4}(?:[–-]\d{4})?|s\.\s?f\.)/);
+  return m?{who:(/(^|[\s,])[A-ZÁÉÍÓÚÑ]\.$/.test(m[1])?m[1]:m[1].replace(/\.$/,'')).replace(/\s*\((Presentadora|Director|Creadores)\)\.?$/,''),year:m[2]}:{who:'',year:''};
+}
+
+let kind='all',query='';
+const counts={};DATA.forEach(s=>s.refs.forEach(r=>counts[r.k]=(counts[r.k]||0)+1));
+const total=DATA.reduce((a,s)=>a+s.refs.length,0);
+
+
+// Mosaico de temas
+document.getElementById('tiles').innerHTML=DATA.map((s,i)=>{
+  const v=s.refs.filter(r=>r.k==='video').length;
+  return `<a class="tile${s.bg==='#f3e7cc'?' cream':''}" href="#${slug(s.name)}" style="--b:${s.bg};--fg:${s.fg}"><span class="n">${String(i+1).padStart(2,'0')}</span><h3>${esc(s.name)}</h3><span class="meta"><span>${s.refs.length} fuentes · ${v} videos</span>${SVG.arrow}</span></a>`;
+}).join('');
+
+// Tipos
+const types=document.getElementById('types');
+[['all','Todas',total]].concat(Object.keys(KIND).filter(k=>counts[k]).map(k=>[k,KIND[k].label,counts[k]])).forEach(([k,l,n])=>{
+  const b=document.createElement('button');b.type='button';b.className='type';b.id='t-'+k;b.dataset.k=k;
+  b.innerHTML='<span>'+esc(l)+'</span><b>'+n+'</b>';b.setAttribute('aria-pressed',k==='all');
+  b.onclick=()=>setKind(k);types.appendChild(b);
+});
+function setKind(k){kind=k;types.querySelectorAll('.type').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===k));render();}
+
+// Índice lateral
+const toc=document.getElementById('toc');
+toc.innerHTML=DATA.map(s=>`<li data-s="${slug(s.name)}"><a href="#${slug(s.name)}"><i style="background:${s.bg}"></i>${esc(s.name)}<span></span></a></li>`).join('');
+
+function hl(html,q){
+  if(!q)return html;
+  return html.replace(/(^|>)([^<]+)/g,(m,a,txt)=>{
+    const n=norm(txt);let out='',i=0,j;
+    while((j=n.indexOf(q,i))>-1){out+=txt.slice(i,j)+'<mark>'+txt.slice(j,j+q.length)+'</mark>';i=j+q.length;}
+    return a+out+txt.slice(i);
+  });
+}
+function card(r,q){
+  const k=KIND[r.k],p=parts(r.t);
+  let acts;
+  if(r.u){
+    const btn=r.k==='libro'&&r.u.endsWith('.pdf')?'Abrir PDF':k.btn;
+    acts=`<div class="acts"><a class="go ${k.cls||''}" href="${esc(r.u)}" target="_blank" rel="noopener">${r.k==='video'?SVG.video:SVG.ext}${btn}</a><a class="url" href="${esc(r.u)}" target="_blank" rel="noopener">${hl(esc(r.u),q)}</a></div>`;
+  }else acts=`<div class="acts"><span class="tag">${NOLINK[r.k]||'Sin enlace'}</span></div>`;
+  return `<li class="card ${r.k}"><span class="ico">${SVG[r.k]}</span><div class="top"><span class="who">${hl(esc(p.who),q)}</span><span>${esc(p.year)}</span><span class="badge">${k.one}</span>${r.u?'<span>'+esc(host(r.u))+'</span>':''}</div><p class="cite">${hl(r.t,q)}</p>${acts}</li>`;
+}
+function render(){
+  const q=norm(query.trim());
+  let shown=0;const html=[];
+  DATA.forEach(s=>{
+    const refs=s.refs.filter(r=>(kind==='all'||r.k===kind)&&(!q||norm(plain(r.t)+' '+(r.u||'')+' '+s.name).includes(q)));
+    const li=toc.querySelector(`[data-s="${slug(s.name)}"]`);li.hidden=!refs.length;li.querySelector('span').textContent=refs.length;
+    if(!refs.length)return;
+    shown+=refs.length;
+    const cap=s.orn?`<span class="cap" style="--cap:${s.orn==='star'?'#bf0a30':'#42684e'}">${CAPS[s.orn]}</span>`:'';
+    html.push(`<section class="sec" id="${slug(s.name)}" aria-label="${esc(s.name)}"><div class="sec-head" style="--b:${s.bg};--fg:${s.fg}">${cap}<div class="t"><h2>${esc(s.name)}</h2><span class="c">${refs.length} ${refs.length===1?'fuente':'fuentes'}</span></div>${cap}</div><ul class="cards">${refs.map(r=>card(r,q)).join('')}</ul></section>`);
+  });
+  document.getElementById('list').innerHTML=html.join('');
+  const filtered=kind!=='all'||q;
+  document.getElementById('status').textContent=filtered?`Mostrando ${shown} de ${total} fuentes`+(kind!=='all'?' · '+KIND[kind].label:'')+(q?' · “'+query.trim()+'”':''):`${total} fuentes en ${DATA.length} temas`;
+  document.getElementById('empty').hidden=shown>0;
+  observe();
+}
+// Resalta el tema visible en el índice
+let io;
+function observe(){
+  if(io)io.disconnect();
+  if(!('IntersectionObserver' in window))return;
+  io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){toc.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));}});},{rootMargin:'-30% 0px -60% 0px'});
+  document.querySelectorAll('.sec').forEach(s=>io.observe(s));
+}
+let t;document.getElementById('q').addEventListener('input',e=>{query=e.target.value;clearTimeout(t);t=setTimeout(render,120);});
+document.getElementById('clear').onclick=()=>{query='';document.getElementById('q').value='';setKind('all');};
+document.getElementById('only-videos').onclick=()=>{setKind('video');document.getElementById('fuentes').scrollIntoView();};
+// Menú móvil
+const burger=document.getElementById('burger'),drawer=document.getElementById('drawer');
+burger.onclick=()=>{const o=drawer.hidden;drawer.hidden=!o;burger.setAttribute('aria-expanded',o);};
+drawer.querySelectorAll('a').forEach(a=>a.onclick=()=>{drawer.hidden=true;burger.setAttribute('aria-expanded',false);});
+// Si se busca y el tema clicado está oculto por filtros, limpiarlos
+document.querySelectorAll('.tile').forEach(a=>a.addEventListener('click',()=>{if(kind!=='all'||query){query='';document.getElementById('q').value='';setKind('all');}}));
+render();
+if(location.hash){const el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView();}
+</script>
+
+</body></html>

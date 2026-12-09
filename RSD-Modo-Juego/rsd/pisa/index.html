@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redes sociales dopaminérgicas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital@0;1&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a hand-painted atlas plate, rich but calm
+   IDEA an antique cartographer's map in a bronze frame, four cast seals at the corners
+   PICTURE four real country silhouettes (México, España, Reino Unido, Francia) painted in their flag colours, with relief, cities and landmarks
+   COLOUR night-teal ocean, bronze frame, each land in its own flag colours
+   TYPE Cinzel for map lettering and titles, EB Garamond italic for place names, Nunito Sans for text
+   LAYOUT title row with land buttons, map full width, card below; on phones the map pans sideways */
+:root{color-scheme:dark;--bg:#0e191f;--panel:#16252d;--panel2:#1d3039;--ink:#f1ece0;--mute:#a7b4b4;--line:#3a525c;--gold:#c9a45c}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.wrap{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 24px}
+h1{font:700 clamp(32px,4.4vw,52px)/1.05 Cinzel,Georgia,serif;letter-spacing:-.01em;margin:0;color:#efe2c2}
+.lead{margin:6px 0 0;color:var(--mute);max-width:60ch}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{font:700 19px/1 Cinzel,Georgia,serif;width:48px;height:48px;border-radius:50%;border:2px solid #6d5a33;background:radial-gradient(circle at 35% 30%,#3a3222,#1b1810);color:#efe2c2;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.tab:hover{box-shadow:0 0 0 2px var(--c)}
+.tab[aria-pressed=true]{background:var(--c);color:var(--t);border-color:var(--gold);transform:translateY(-2px)}
+.all{font:700 14px/1 "Nunito Sans",sans-serif;height:48px;padding:0 18px;border-radius:24px;border:2px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.all:hover{border-color:var(--gold)}
+button:focus-visible,.land:focus-visible,.seal:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.mapbox{margin-top:clamp(16px,2vw,24px);border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.45);background:#1a1309}
+.mapbox svg{display:block;width:100%;height:auto;border-radius:10px}
+.mute{position:fixed;right:max(16px,2vw);bottom:max(16px,2vw);z-index:20;width:52px;height:52px;border-radius:50%;border:2px solid var(--gold);background:rgba(20,16,10,.9);color:#efe2c2;cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.mute[hidden]{display:none}
+.mute:hover{background:#2b1f0e}
+.mute svg{width:26px;height:26px}
+.mute .off,.mute.muted .on{display:none}
+.mute.muted .off{display:inline}
+.stage{position:relative}
+.toast{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.9);background:rgba(20,16,10,.92);color:#efe2c2;border:2px solid var(--c,var(--gold));border-radius:999px;padding:10px 18px;font:700 15px/1.2 "Nunito Sans",sans-serif;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.5);pointer-events:none;opacity:0;transition:opacity .25s,transform .25s}
+.toast.show{opacity:1;transform:translate(-50%,-50%) scale(1);animation:pulse 1.4s ease-in-out infinite}
+.toast b{font-family:Cinzel,Georgia,serif;color:#fff}
+@keyframes pulse{50%{box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 0 6px rgba(255,233,168,.25)}}
+.land.armed .edge{stroke:#ffe9a8;stroke-width:4;stroke-dasharray:8 6;animation:march 1s linear infinite}
+@keyframes march{to{stroke-dashoffset:-14}}
+.back{grid-column:1/-1;justify-self:start;font:700 14px/1 "Nunito Sans",sans-serif;padding:12px 16px;border-radius:24px;border:2px solid var(--gold);background:rgba(20,16,10,.6);color:#efe2c2;cursor:pointer}
+.back:hover{background:#2b1f0e}
+.mapbox{transition:opacity .75s ease}
+.mapbox.dive{opacity:0}
+body.inside header.wrap,body.inside .mapbox,body.inside .hint{display:none}
+body.inside .info{margin-top:0}
+.info[hidden]{display:none}
+.info.enter{animation:rise .5s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.hint{display:none;font-size:13px;color:var(--mute);margin:8px 0 0}
+.land{cursor:pointer;transition:opacity .4s}
+.land:focus:not(:focus-visible),.seal:focus:not(:focus-visible){outline:none}
+svg.focus .land{opacity:.4}
+svg.focus .land.on{opacity:1}
+.land .edge{fill:none;stroke:transparent;stroke-width:3;transition:stroke .25s}
+.land:hover .edge{stroke:rgba(255,240,200,.7)}
+.land.on .edge{stroke:#ffe9a8;stroke-width:3.5}
+.seal{cursor:pointer}
+.seal .ring{transition:stroke .3s}
+.seal:hover .ring,.seal.on .ring{stroke:#ffe9a8}
+.place{font:italic 15px "EB Garamond",Georgia,serif;fill:#1f1a12;paint-order:stroke;stroke:rgba(248,242,226,.9);stroke-width:3.5px;pointer-events:none}
+.name{font:700 15px Cinzel,Georgia,serif;letter-spacing:.28em;fill:#1f1a12;paint-order:stroke;stroke:rgba(248,242,226,.92);stroke-width:4px;pointer-events:none}
+.sea-name{font:italic 17px "EB Garamond",Georgia,serif;fill:#cfe3e4;fill-opacity:.7;letter-spacing:.14em;pointer-events:none}
+.cloud{animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(26px)}}
+.info{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);margin-top:clamp(18px,2.5vw,28px);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(18px,3vw,32px);border-top:5px solid var(--c,var(--gold))}
+.info h2{font:700 clamp(28px,3vw,38px)/1.05 Cinzel,Georgia,serif;margin:0 0 4px;display:flex;align-items:center;gap:14px;color:#efe2c2}
+.info h2 .seal-s{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--c,var(--gold));color:var(--t,#1a140a);flex:none;font-size:28px;box-shadow:inset 0 0 0 3px #7b6331,0 0 0 3px #2a2216}
+.flag{display:inline-flex;width:54px;height:34px;border-radius:3px;overflow:hidden;box-shadow:0 0 0 2px #2a2216;vertical-align:middle;margin-bottom:12px}
+.flag svg{width:100%;height:100%;display:block}
+.info .sub{font:italic 19px "EB Garamond",Georgia,serif;color:#d8c9a4;margin:0 0 12px}
+.info p{margin:0 0 10px;max-width:62ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px;align-content:start;margin:0}
+.facts div{background:var(--panel2);border-radius:8px;padding:12px 14px;border-left:4px solid var(--c,var(--gold))}
+.facts dt{font-size:13px;color:var(--mute)}
+.facts dd{margin:2px 0 0;font:500 18px/1.25 Cinzel,Georgia,serif;color:#efe2c2}
+.note{margin:16px 0 0;padding:4px 0 4px 18px;border-left:3px solid var(--c,var(--gold))}
+.note p{font:400 17px/1.65 "Nunito Sans",sans-serif;color:var(--ink);margin:0 0 12px}
+.note p:last-child{font:italic 20px/1.45 "EB Garamond",Georgia,serif;color:#efe2c2;margin:0}
+.facts.mean{grid-template-columns:minmax(0,1fr)}
+.facts.mean div{padding:16px 20px}
+.facts.mean dt{font:700 15px Cinzel,Georgia,serif;letter-spacing:.08em;color:#d8c9a4;margin-bottom:6px}
+.facts.mean dd{font:400 16px/1.6 "Nunito Sans",sans-serif;color:var(--ink)}
+.facts.mean dd p:last-child{margin-bottom:0}
+.flag{width:auto!important;height:60px!important}
+.flag svg{width:90px!important}
+.flag img{height:100%;width:auto;display:block}
+footer{color:var(--mute);font-size:14px}
+@media(prefers-reduced-motion:reduce){.cloud{animation:none}*{transition:none!important}}
+@media(max-width:700px){.info{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.toast{left:50%!important;font-size:13px;padding:8px 12px;white-space:normal;width:max-content;max-width:86%;text-align:center}.tab{width:44px;height:44px}.all{height:44px}}
+</style>
+</head>
+<body>
+<main class="band">
+  <header class="wrap">
+    <div>
+      <h1>Redes sociales dopaminérgicas</h1>
+      <p class="lead">Toca un país o su letra y vuelve a tocarlo para confirmar.</p>
+    </div>
+    <nav class="tabs" aria-label="Elegir tierra" id="tabs"></nav>
+  </header>
+  <div class="wrap">
+    <div class="mapbox" id="box">
+      <div class="stage">
+        <svg id="map" viewBox="0 0 1200 700" role="img" aria-label="Mapa de Redes sociales dopaminérgicas: México, España, Reino Unido y Francia"></svg>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+    <p class="hint">Desliza el mapa hacia los lados para verlo completo.</p>
+    <section class="info" id="info" aria-live="polite" hidden></section>
+  </div>
+</main>
+<audio id="music" src="musica/fondo.mp3" loop preload="auto"></audio>
+<button class="mute" id="mute" hidden aria-pressed="false" aria-label="Silenciar música">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="off" d="M16.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+</button>
+
+<script>
+// música de fondo: suena desde la primera interacción (los navegadores bloquean el autoplay)
+{
+const music = document.getElementById('music'), mute = document.getElementById('mute');
+music.volume = 0.45;
+let muted = false, started = false;
+const paint = () => { mute.setAttribute('aria-pressed', muted); mute.setAttribute('aria-label', muted ? 'Activar música' : 'Silenciar música'); mute.classList.toggle('muted', muted); };
+const start = () => { if (started || muted) return; started = true; music.play().catch(() => { started = false; }); };
+music.addEventListener('canplay', () => { mute.hidden = false; }, {once: true});
+music.addEventListener('error', () => { mute.hidden = true; });
+document.addEventListener('pointerdown', start, true);
+document.addEventListener('keydown', start, true);
+mute.addEventListener('click', e => {
+  e.stopPropagation();
+  muted = !muted; music.muted = muted;
+  if (!muted && music.paused) { started = true; music.play().catch(() => {}); }
+  paint();
+});
+paint();
+}
+</script>
+<script>
+{
+const TIERRAS = [
+  {k:'P', c:'#3f9a63', t:'#fff', name:'Poenaprae digital', sub:'Manuel Ramírez · México', seal:[132,132], flag:'mx',
+   text:['<b>Poena</b>, en latín, significa castigo, pena o sanción. <b>Prae</b>, también en latín, significa principalmente «delante de», «antes de» o «por».','Juntas nombran el castigo de poner el mundo virtual por delante del mundo real.'],
+   note:['<b>Poenaprae digital</b> es una advertencia del castigo que se puede sufrir por poner tu mundo digital delante del real.','Es un concepto propio que surge de una experiencia personal que algún día tendré el valor de contar. Pero te lo digo por experiencia: tu mundo real no tiene la misma seguridad de pertenencia que el virtual, ya que esos videos, historias, reels o TikToks siempre van a estar ahí, pero las personas de tu día a día no.','Te lo dice alguien que ya pagó ese castigo y que no quiere que otros lo vivan.'],
+   facts:[['Autor','Manuel Ramírez'],['País','México'],['Origen','Latín: poena + prae'],['Idea clave','Lo virtual antes que lo real']]},
+  {k:'I', c:'#f1c232', t:'#2a1d0c', name:'Infoxicación', sub:'Alfons Cornellà · España', seal:[132,568], flag:'es',
+   text:['Es el exceso de información que recibimos y que no alcanzamos a procesar, lo que dificulta la atención, la comprensión y la toma de decisiones.','El término se acuñó hacia 1996 y se atribuye a Alfons Cornellà, especialista español en información.'],
+   note:['Una pregunta: ¿de qué trataba el último reel o TikTok que viste?','Si tu respuesta es «no me acuerdo», no eres el único. Muchísimas personas no recuerdan el último video que vieron, por reciente que sea. Esto se debe a la <b>infoxicación</b>.','Vivimos en una época con tanto contenido e información que el cerebro no lo «almacena» todo: gran parte no tiene peso ni importancia, y guardarlo todo convertiría la memoria en un caos.','Tu cerebro no olvida por descuido: se defiende del exceso.'],
+   facts:[['Autor','Alfons Cornellà'],['País','España'],['Año','Hacia 1996'],['Idea clave','Más información de la que procesamos']]},
+  {k:'S', c:'#c8323a', t:'#fff', name:'Switching', sub:'Robert D. Rogers y Stephen Monsell · Reino Unido', seal:[1068,132], flag:'uk',
+   text:['Es la habilidad del cerebro para alternar entre tareas o focos de atención.','Se atribuye a Robert D. Rogers y Stephen Monsell (1995), por su estudio sobre el cambio entre tareas.'],
+   note:['Hacer varias cosas a la vez suena productivo, pero conviene entender que, a largo plazo, no es sano para el cerebro.','Cada vez que saltas de una tarea a otra, tu atención tiene que volver a enfocarse, y ese cambio constante desgasta la mente.','Claro que habrá momentos en los que tengamos que hacer más de una actividad al mismo tiempo, pero que sean la excepción, no la norma.','Una cosa a la vez también es avanzar.'],
+   facts:[['Autores','Robert D. Rogers y Stephen Monsell'],['País','Reino Unido'],['Año','1995'],['Idea clave','Alternar el foco de atención']]},
+  {k:'A', c:'#3b62b8', t:'#fff', name:'Anhedonia digital', sub:'Théodule-Armand Ribot · Francia', seal:[1068,568], flag:'fr',
+   text:['Es la unión del concepto <b>anhedonia</b> (la incapacidad o la reducción de la capacidad para experimentar placer) y <b>digital</b>, para describir el motivo de esa pérdida.','Explica cómo el exceso de estímulos virtuales ha afectado a nuestro cerebro. El término anhedonia se atribuye al psicólogo francés Théodule-Armand Ribot.'],
+   note:['¿Por qué antes podía hacer cosas sin el celular, o disfrutar un momento sin el teléfono? ¿Por qué hay actividades que antes disfrutaba y ahora no?','En las últimas décadas la tecnología ha avanzado mucho más rápido que nuestro cerebro, y este no ha sabido adaptarse a ella.','Para él solo existen dos fuentes de placer: una que requiere esfuerzo y no garantiza recompensa, y otra sencilla que sí la garantiza. ¿Cuál crees que va a elegir?','Y, sobre todo, ¿en qué se diferencia eso de lo que sufre un adicto?'],
+   facts:[['Autor','Théodule-Armand Ribot'],['País','Francia'],['Origen','Anhedonia + digital'],['Idea clave','Menos placer por exceso de estímulos']]}
+];
+
+// ---------- geography (longitude, latitude), simplified outlines ----------
+const GEO = {
+  P: {box:[215,68,385,262], polys:[[
+    [-117.1,32.5],[-114.7,32.7],[-111,31.3],[-108.2,31.3],[-106.5,31.8],[-104.5,29.6],[-103,29],[-101.4,29.8],[-99.5,27.5],[-97.4,25.9],[-97.7,24],[-97.4,21.5],[-96,19.5],[-94.5,18.2],[-92,18.6],[-90.5,19.9],[-90.3,21.1],[-87.5,21.5],[-87.4,19.5],[-88.2,18.4],[-89.1,17.8],[-90.9,17.8],[-91.4,16.1],[-92.2,14.6],[-94,16.1],[-96.5,15.7],[-98.5,16.3],[-101.5,17.6],[-104.3,19],[-105.6,20.5],[-105.2,21.6],[-106.4,23.2],[-108.5,25.3],[-109.4,26.6],[-110.9,27.9],[-112.2,29.3],[-113.1,31.2],[-114.8,31.6],[-114.5,30],[-113,28.7],[-112.2,27],[-110.5,24.6],[-109.9,22.9],[-110.3,23.6],[-111.6,24.6],[-112.2,26],[-114.2,27.9],[-115,29.8],[-116.6,31.7]]]},
+  I: {box:[225,385,330,245], polys:[[
+    [-9.3,43.1],[-8.2,43.7],[-7,43.55],[-5.8,43.6],[-4,43.45],[-3,43.4],[-1.8,43.4],[-1.4,43.0],[-0.5,42.8],[0.7,42.85],[1.7,42.5],[3.2,42.4],[3.2,41.9],[2.2,41.4],[1,41.05],[0.5,40.6],[-0.1,39.9],[-0.3,39.4],[0.2,38.8],[-0.5,38.3],[-0.8,37.6],[-1.6,37.2],[-2.1,36.7],[-3.5,36.7],[-4.4,36.7],[-5.3,36.1],[-5.6,36.0],[-6.0,36.3],[-6.4,36.8],[-7.4,37.2],[-7.0,38.0],[-7.3,38.5],[-7.0,39.0],[-7.5,39.7],[-6.9,40.3],[-6.9,41.0],[-6.2,41.6],[-6.6,42.0],[-8.1,41.9],[-8.9,41.9],[-8.9,42.5]],
+    [[2.35,39.55],[2.7,39.95],[3.2,39.95],[3.45,39.7],[3.1,39.3],[2.75,39.4]],
+    [[3.8,39.95],[4.15,40.05],[4.3,39.85],[3.95,39.85]],
+    [[1.2,38.95],[1.45,39.1],[1.6,38.95],[1.35,38.85]]]},
+  S: {box:[660,62,300,300], polys:[[
+    [-3.0,58.65],[-1.8,57.6],[-2.1,57.1],[-2.5,56.6],[-2.6,56.25],[-2.1,55.9],[-1.6,55.3],[-1.2,54.6],[-0.4,54.3],[0.1,53.6],[0.3,53.1],[1.7,52.7],[1.75,52.2],[1.0,51.8],[1.4,51.35],[1.0,51.0],[0.3,50.8],[-1.0,50.75],[-2.0,50.6],[-3.5,50.5],[-4.2,50.35],[-5.7,50.05],[-5.0,50.8],[-4.2,51.2],[-3.2,51.4],[-4.3,51.65],[-5.3,51.85],[-4.4,52.3],[-4.1,52.9],[-4.7,52.8],[-4.6,53.3],[-3.1,53.3],[-3.0,54.0],[-3.4,54.4],[-3.6,54.9],[-4.9,54.7],[-5.1,55.0],[-4.7,55.5],[-5.6,55.3],[-5.5,56.0],[-6.2,56.6],[-5.7,57.4],[-5.8,58.0],[-5.0,58.6]]],
+    extra:[[[-6.0,55.2],[-5.5,54.6],[-6.0,54.0],[-6.1,53.3],[-6.4,52.2],[-7.5,52.0],[-8.5,51.6],[-9.8,51.5],[-10.3,52.1],[-9.5,52.6],[-9.9,53.2],[-10.0,53.6],[-9.9,54.2],[-8.6,54.3],[-8.5,55.0],[-7.3,55.35]]]},
+  A: {box:[650,385,320,245], polys:[[
+    [2.5,51.1],[3.2,50.8],[4.2,50.3],[4.85,50.15],[5.8,49.55],[6.4,49.45],[8.2,49.0],[7.6,47.6],[7.0,47.45],[6.1,46.6],[6.0,46.2],[6.8,46.0],[7.0,45.3],[6.6,45.0],[7.0,44.2],[7.5,43.8],[6.6,43.15],[5.4,43.2],[4.6,43.4],[3.5,43.3],[3.05,42.5],[1.7,42.5],[0.7,42.8],[-0.5,42.8],[-1.8,43.4],[-1.45,44.5],[-1.2,45.7],[-2.1,46.8],[-2.4,47.3],[-4.6,47.9],[-4.8,48.4],[-3.2,48.85],[-1.6,48.65],[-1.9,49.7],[-1.2,49.4],[0.1,49.4],[1.4,50.1],[1.6,50.9]],
+    [[9.4,43.0],[9.55,42.6],[9.4,41.4],[9.1,41.4],[8.6,41.9],[8.65,42.5]]]}
+};
+
+// ---------- helpers ----------
+let seed = 11;
+const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+function rough(pts, iters = 3, amp = .14){
+  let p = pts.map(x => x.slice());
+  for (let it = 0; it < iters; it++){
+    const q = [];
+    for (let i = 0; i < p.length; i++){
+      const a = p[i], b = p[(i + 1) % p.length];
+      const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1;
+      const d = (rnd() - .5) * 2 * amp * L;
+      q.push(a, [(a[0] + b[0]) / 2 - dy / L * d, (a[1] + b[1]) / 2 + dx / L * d]);
+    }
+    p = q;
+  }
+  return p;
+}
+const toD = p => 'M' + p.map(x => x[0].toFixed(1) + ' ' + x[1].toFixed(1)).join('L') + 'Z';
+function inPoly(x, y, p){
+  let c = false;
+  for (let i = 0, j = p.length - 1; i < p.length; j = i++){
+    const [xi, yi] = p[i], [xj, yj] = p[j];
+    if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c;
+  }
+  return c;
+}
+function scatter(polys, n, box, ok = () => true){
+  const out = [];
+  let tries = 0;
+  while (out.length < n && tries++ < n * 60){
+    const x = box[0] + rnd() * (box[2] - box[0]), y = box[1] + rnd() * (box[3] - box[1]);
+    if (polys.some(p => inPoly(x, y, p)) && ok(x, y)) out.push([x, y]);
+  }
+  return out.sort((a, b) => a[1] - b[1]);
+}
+// equirectangular projection fitted to each country's box
+const PROJ = {}, POLY = {}, EXTRA = {}, BBOX = {};
+for (const k in GEO){
+  const g = GEO[k], all = g.polys.concat(g.extra || []).flat();
+  const lo0 = Math.min(...all.map(p => p[0])), lo1 = Math.max(...all.map(p => p[0]));
+  const la0 = Math.min(...all.map(p => p[1])), la1 = Math.max(...all.map(p => p[1]));
+  const f = Math.cos((la0 + la1) / 2 * Math.PI / 180);
+  const [bx, by, bw, bh] = g.box;
+  const s = Math.min(bw / ((lo1 - lo0) * f), bh / (la1 - la0));
+  const ox = bx + (bw - (lo1 - lo0) * f * s) / 2, oy = by + (bh - (la1 - la0) * s) / 2;
+  PROJ[k] = (lon, lat) => [ox + (lon - lo0) * f * s, oy + (la1 - lat) * s];
+  POLY[k] = g.polys.map(p => rough(p.map(q => PROJ[k](...q)), p.length > 10 ? 3 : 2, p.length > 10 ? .14 : .2));
+  EXTRA[k] = (g.extra || []).map(p => rough(p.map(q => PROJ[k](...q)), 3, .14));
+  const xs = POLY[k].flat().map(p => p[0]), ys = POLY[k].flat().map(p => p[1]);
+  BBOX[k] = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+}
+
+// flag artwork painted onto each country, in the box (x0,y0)-(x1,y1)
+function flagArt(code, x0, y0, x1, y1){
+  const w = x1 - x0, h = y1 - y0;
+  if (code === 'mx') return `<rect x="${x0}" y="${y0}" width="${w/3}" height="${h}" fill="#1f7a46"/><rect x="${x0+w/3}" y="${y0}" width="${w/3}" height="${h}" fill="#f4efe2"/><rect x="${x0+2*w/3}" y="${y0}" width="${w/3+1}" height="${h}" fill="#c8202f"/>`;
+  if (code === 'es') return `<rect x="${x0}" y="${y0}" width="${w}" height="${h/4}" fill="#c4161c"/><rect x="${x0}" y="${y0+h/4}" width="${w}" height="${h/2}" fill="#f4c21f"/><rect x="${x0}" y="${y0+3*h/4}" width="${w}" height="${h/4+1}" fill="#c4161c"/>`;
+  if (code === 'fr') return `<rect x="${x0}" y="${y0}" width="${w/3}" height="${h}" fill="#244aa5"/><rect x="${x0+w/3}" y="${y0}" width="${w/3}" height="${h}" fill="#f4efe2"/><rect x="${x0+2*w/3}" y="${y0}" width="${w/3+1}" height="${h}" fill="#d22f3a"/>`;
+  if (code === 'uk'){
+    const m = Math.min(w, h), cx = x0 + w / 2, cy = y0 + h / 2;
+    return `<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="#1f3a78"/>
+      <path d="M${x0} ${y0}L${x1} ${y1}M${x1} ${y0}L${x0} ${y1}" stroke="#f4efe2" stroke-width="${m*.2}"/>
+      <path d="M${x0} ${y0}L${x1} ${y1}M${x1} ${y0}L${x0} ${y1}" stroke="#c8202f" stroke-width="${m*.07}"/>
+      <path d="M${cx} ${y0}V${y1}M${x0} ${cy}H${x1}" stroke="#f4efe2" stroke-width="${m*.33}"/>
+      <path d="M${cx} ${y0}V${y1}M${x0} ${cy}H${x1}" stroke="#c8202f" stroke-width="${m*.2}"/>`;
+  }
+  return '';
+}
+// escudo de México simplificado: águila sobre el nopal, con la serpiente y la corona de ramas
+const MX_EMBLEM = `<g>
+  <path d="M23.6 21.5Q23.4 28.4 30 28.8Q36.6 28.4 36.4 21.5" fill="none" stroke="#2f7a2f" stroke-width="1.3" stroke-linecap="round"/>
+  ${[[24,23.5,-30],[24.6,25.8,-50],[26.2,27.6,-70],[36,23.5,30],[35.4,25.8,50],[33.8,27.6,70]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx=".75" ry="1.5" transform="rotate(${r} ${x} ${y})" fill="#3f8a3a"/>`).join('')}
+  <path d="M28.2 28.6l1.8.9 1.8-.9" fill="none" stroke="#c8202f" stroke-width=".8"/>
+  <path d="M26.4 26.8h7.2" stroke="#3a7bbf" stroke-width="1"/>
+  <ellipse cx="30" cy="24.6" rx="1.5" ry="2.1" fill="#4c9a3f"/><ellipse cx="28.2" cy="23.9" rx="1.1" ry="1.5" fill="#4c9a3f"/><ellipse cx="31.8" cy="23.9" rx="1.1" ry="1.5" fill="#4c9a3f"/>
+  <circle cx="29.6" cy="23.6" r=".35" fill="#c8202f"/><circle cx="31.9" cy="23.3" r=".35" fill="#c8202f"/>
+  <path d="M29.6 15.6C27.4 14.6 25.4 12.6 25.6 10.6C27.2 12 28.6 12.4 30.6 14.2Z" fill="#5a3414"/>
+  <path d="M29 22.6C27.4 20 27.8 16.4 30.4 15.2C32.2 14.6 33.2 15.8 32.8 17.4L32 19.6C32.8 20.8 32.2 22.4 31 22.9Z" fill="#7a4a1e"/>
+  <path d="M30.6 16.6C32.4 15.4 34.6 14 35.6 12.4C35.4 14.8 33.8 17 31.6 18.6Z" fill="#5a3414"/>
+  <circle cx="32.6" cy="14.6" r="1.15" fill="#5a3414"/><path d="M33.6 14.3l1.3.5-1.3.4z" fill="#e0a21b"/>
+  <path d="M34.3 15.4q1.6.8.6 1.9q-1 1 .7 2" fill="none" stroke="#4a7a2a" stroke-width=".7" stroke-linecap="round"/>
+  <path d="M29.6 22.8l-.4 1M31 22.8l.3 1" stroke="#e0a21b" stroke-width=".5"/>
+</g>`;
+// banderas oficiales (Wikimedia Commons) convertidas a PNG; las demás aún se dibujan
+const FLAG_IMG = {mx: 'banderas/mx.png', es: 'banderas/es.png', uk: 'banderas/uk.svg', fr: 'banderas/fr.svg'};
+const flagIcon = code => FLAG_IMG[code]
+  ? `<img src="${FLAG_IMG[code]}" alt="">`
+  : `<svg viewBox="0 0 60 40" preserveAspectRatio="none">${flagArt(code, 0, 0, 60, 40)}</svg>`;
+
+const river = (k, pts) => {
+  const p = pts.map(q => PROJ[k](...q));
+  let d = 'M' + p[0].map(v => v.toFixed(1)).join(' ');
+  for (let i = 1; i < p.length; i++){
+    const [x0, y0] = p[i - 1], [x1, y1] = p[i];
+    d += ` Q${((x0 + x1) / 2 + (rnd() - .5) * 10).toFixed(1)} ${((y0 + y1) / 2 + (rnd() - .5) * 10).toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+  }
+  return `<path d="${d}" fill="none" stroke="#f8f3e6" stroke-width="4" stroke-linecap="round" opacity=".55"/><path d="${d}" fill="none" stroke="#2f7590" stroke-width="2" stroke-linecap="round"/>`;
+};
+const at = (k, lon, lat) => PROJ[k](lon, lat);
+const mtn = (x, y, s, snow) => `<use href="#${snow ? 'pk2' : 'pk'}" x="${(x - 20 * s).toFixed(1)}" y="${(y - 26 * s).toFixed(1)}" width="${(40 * s).toFixed(1)}" height="${(28 * s).toFixed(1)}"/>`;
+const stamp = (id, x, y, w, h) => `<use href="#${id}" x="${(x - w / 2).toFixed(1)}" y="${(y - h).toFixed(1)}" width="${w}" height="${h}"/>`;
+function city(k, lon, lat, label, dx = 9, dy = 5, cap){
+  const [x, y] = at(k, lon, lat);
+  const anchor = dx < 0 ? 'end' : dx === 0 ? 'middle' : 'start';
+  return `<g>${cap ? `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6.5" fill="#fbf6ea" stroke="#1f1a12" stroke-width="2"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6" fill="#1f1a12"/>` : `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.6" fill="#1f1a12" stroke="#fbf6ea" stroke-width="1.4"/>`}<title>${label}</title></g>`;
+}
+const label = (k, lon, lat, txt) => { const [x, y] = at(k, lon, lat); return `<text class="name" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle">${txt}</text>`; };
+const near = (k, lon, lat, r) => (x, y) => { const [cx, cy] = at(k, lon, lat); return Math.hypot(x - cx, y - cy) > r; };
+const away = (...tests) => (x, y) => tests.every(t => t(x, y));
+
+// ---------- landmarks for each country ----------
+function features(k){
+  const P = POLY[k];
+  let g = '';
+  if (k === 'P'){ // México
+    g += city(k,-99.13,19.43,'Ciudad de México',10,16,true) + city(k,-103.35,20.67,'Guadalajara',-9) + city(k,-100.31,25.67,'Monterrey') + city(k,-89.62,20.97,'Mérida',0,-10) + city(k,-96.72,17.06,'Oaxaca',0,18);
+    g += label(k,-103.0,24.6,'MÉXICO');
+  }
+  if (k === 'I'){ // España
+    g += city(k,-3.70,40.42,'Madrid',10,5,true) + city(k,2.17,41.39,'Barcelona',9,4) + city(k,-5.98,37.39,'Sevilla',9,-3) + city(k,-0.38,39.47,'Valencia',-9) + city(k,-2.93,43.26,'Bilbao',0,-9);
+    g += label(k,-3.6,39.2,'ESPAÑA');
+  }
+  if (k === 'S'){ // Reino Unido
+    g += city(k,-0.13,51.5,'Londres',10,6,true) + city(k,-3.19,55.95,'Edimburgo',9,-4) + city(k,0.12,52.2,'Cambridge',9,0) + city(k,-1.26,51.75,'Oxford',-9,-4) + city(k,-3.53,50.72,'Exeter',-9,4);
+    const [nx, ny] = at(k,-1.75,53.55);
+    g += `<text class="name" x="${nx.toFixed(1)}" y="${ny.toFixed(1)}" text-anchor="middle">REINO</text><text class="name" x="${nx.toFixed(1)}" y="${(ny + 18).toFixed(1)}" text-anchor="middle">UNIDO</text>`;
+  }
+  if (k === 'A'){ // Francia
+    g += city(k,2.35,48.86,'París',10,5,true) + city(k,4.84,45.76,'Lyon',-9,-2) + city(k,5.37,43.3,'Marsella',0,18) + city(k,-0.58,44.84,'Burdeos',-9,2) + city(k,7.75,48.58,'Estrasburgo',-9,-6);
+    g += label(k,2.3,46.7,'FRANCIA');
+  }
+  return g;
+}
+
+// ---------- svg ----------
+const map = document.getElementById('map');
+const sealSvg = t => {
+  const ticks = Array.from({length:40},(_,i)=>{const a=i/40*Math.PI*2;return `<line x1="${(Math.cos(a)*55).toFixed(1)}" y1="${(Math.sin(a)*55).toFixed(1)}" x2="${(Math.cos(a)*60).toFixed(1)}" y2="${(Math.sin(a)*60).toFixed(1)}"/>`}).join('');
+  const light = t.t === '#fff';
+  return `<g class="seal" data-k="${t.k}" tabindex="0" role="button" aria-label="Sello de ${t.name}" transform="translate(${t.seal[0]} ${t.seal[1]})">
+    <circle r="72" fill="#000" opacity=".35" transform="translate(4 6)"/>
+    <circle class="ring" r="70" fill="url(#bronze)" stroke="#3b2a12" stroke-width="3"/>
+    <g stroke="#3b2a12" stroke-width="1.6" opacity=".7">${ticks}</g>
+    <clipPath id="sc-${t.k}"><circle r="50"/></clipPath>
+    <g clip-path="url(#sc-${t.k})" opacity=".95">${flagArt(t.flag, -50, -50, 50, 50)}</g>
+    <circle r="50" fill="none" stroke="#3b2a12" stroke-width="3"/>
+    <circle r="31" fill="${t.c}" stroke="#3b2a12" stroke-width="2.5"/>
+    <circle r="50" fill="url(#shine)"/>
+    <text y="15" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-weight="700" font-size="42" fill="${light ? '#000' : '#fff'}" fill-opacity=".35" transform="translate(1 1.5)">${t.k}</text>
+    <text y="15" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-weight="700" font-size="42" fill="${t.t}">${t.k}</text></g>`;
+};
+const grat = [];
+for (let i = 1; i < 8; i++) grat.push(`<path d="M${60 + i * 135} 52 Q${600 + (i * 135 - 540) * 1.18} 350 ${60 + i * 135} 648"/>`);
+for (let j = 1; j < 5; j++) grat.push(`<path d="M52 ${52 + j * 120} Q600 ${52 + j * 120 + (j < 3 ? -26 : 26)} 1148 ${52 + j * 120}"/>`);
+const shoal = d => `<path d="${d}" fill="none" stroke="#7fc0c6" stroke-width="30" stroke-linejoin="round" opacity=".13"/><path d="${d}" fill="none" stroke="#8fd0d2" stroke-width="16" stroke-linejoin="round" opacity=".17"/><path d="${d}" fill="none" stroke="#bde6e2" stroke-width="7" stroke-linejoin="round" opacity=".3"/>`;
+const CODE = {P:'mx', I:'es', S:'uk', A:'fr'};
+
+// Canary Islands as a small inset near Spain
+const canP = PROJ.I, [cx0, cy0] = [262, 612];
+const canarias = [[0,0,9,5],[16,2,7,4],[30,-2,10,6],[46,-4,8,5],[60,-8,7,4],[-14,6,5,3],[-6,10,4,3]].map(([dx,dy,rx,ry]) => [cx0 + dx, cy0 + dy, rx, ry]);
+
+map.innerHTML = `<defs>
+  <linearGradient id="bronze" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e4c37a"/><stop offset=".45" stop-color="#9b7434"/><stop offset=".55" stop-color="#b48a45"/><stop offset="1" stop-color="#5a3f17"/></linearGradient>
+  <radialGradient id="shine" cx="35%" cy="28%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></radialGradient>
+  <radialGradient id="ocean" cx="50%" cy="48%" r="70%"><stop offset="0" stop-color="#2f6f7f"/><stop offset=".6" stop-color="#1f4f5f"/><stop offset="1" stop-color="#123441"/></radialGradient>
+  <radialGradient id="vig" cx="50%" cy="50%" r="72%"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient>
+  <filter id="relief" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".024" numOctaves="5" seed="4" result="n"/><feDiffuseLighting in="n" surfaceScale="3" lighting-color="#fff" result="l"><feDistantLight azimuth="225" elevation="52"/></feDiffuseLighting><feComposite in="l" in2="SourceGraphic" operator="in" result="lc"/><feBlend in="SourceGraphic" in2="lc" mode="multiply"/></filter>
+  <filter id="clouds"><feTurbulence type="fractalNoise" baseFrequency=".006 .012" numOctaves="4" seed="9"/><feColorMatrix values="0 0 0 0 .75  0 0 0 0 .9  0 0 0 0 .92  0 0 0 .55 -.2"/></filter>
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .07 0"/></filter>
+  <symbol id="pk" viewBox="0 0 40 28"><path d="M1 27L19 3l20 24z" fill="#c8ae74"/><path d="M19 3l20 24H23l-2-9z" fill="#7d6238"/><path d="M1 27L19 3l20 24" fill="none" stroke="#4a371d" stroke-width="1.2"/></symbol>
+  <symbol id="pk2" viewBox="0 0 40 28"><path d="M1 27L19 3l20 24z" fill="#b59a66"/><path d="M19 3l20 24H23l-2-9z" fill="#6e5532"/><path d="M19 3l-6 8 4-1 2 4 3-5 4 2z" fill="#f6f2e8"/><path d="M1 27L19 3l20 24" fill="none" stroke="#4a371d" stroke-width="1.2"/></symbol>
+  <symbol id="tr" viewBox="0 0 12 15"><ellipse cx="6.8" cy="13.8" rx="5" ry="1.3" fill="#000" opacity=".25"/><circle cx="6" cy="7" r="5.5" fill="#3f6a32" stroke="#1f3a1a" stroke-width=".8"/><circle cx="4.6" cy="5.6" r="3" fill="#6f9a48"/></symbol>
+  <symbol id="cac" viewBox="0 0 12 16"><ellipse cx="7" cy="15.4" rx="4.5" ry="1" fill="#000" opacity=".25"/><path d="M5 15V3c0-2 3-2 3 0v12zM8 9h2V5c0-1.6 2-1.6 2 0v4c0 1.2-1 2-2 2H8zM5 10H3c-1 0-2-.8-2-2V5.5c0-1.6 2-1.6 2 0V8h2z" fill="#2f6a34" stroke="#173a1c" stroke-width=".7"/><path d="M6.6 3v12" stroke="#7fa45a" stroke-width="1"/></symbol>
+  <symbol id="agv" viewBox="0 0 12 8"><path d="M6 8L1 1l4 5M6 8l0-8 1 6M6 8l5-7-4 5M6 8L0 5l5 2M6 8l6-3-5 2" fill="#5f9a8a" stroke="#2f5a4e" stroke-width="1.1" stroke-linejoin="round"/></symbol>
+  <symbol id="pyr" viewBox="0 0 34 20"><path d="M1 20h32l-3-5H4z" fill="#d4a86e"/><path d="M5 15h24l-3-5H8z" fill="#c99b5e"/><path d="M9 10h16l-3-5H12z" fill="#bf8f52"/><path d="M13 5h8V1h-8z" fill="#9a6b38"/><path d="M17 1v19h16l-3-5h-1l-3-5h-1l-3-5h-1V1z" fill="#000" opacity=".22"/><path d="M15 20l1-15h2l1 15z" fill="#8a5c2e" opacity=".55"/><path d="M1 20h32" stroke="#4a2f14"/></symbol>
+  <symbol id="mill" viewBox="0 0 14 20"><path d="M4 20l1-11h4l1 11z" fill="#fbf7ee" stroke="#3b2a1a" stroke-width=".8"/><path d="M4 9l3-3 3 3z" fill="#3b2a1a"/><path d="M7 7L1 1M7 7l6-6M7 7L1 13M7 7l6 6" stroke="#3b2a1a" stroke-width="1.3"/></symbol>
+  <symbol id="cas" viewBox="0 0 30 24"><path d="M3 24V10h2V8h2v2h2V8h2v2h1v-2h6v2h1V8h2v2h2V8h2v2h2v14z" fill="#e2c28a" stroke="#4a3620" stroke-width="1"/><path d="M11 24V4h8v20z" fill="#d4ad70" stroke="#4a3620" stroke-width="1"/><path d="M13 24v-5a2 2 0 0 1 4 0v5z" fill="#3b2a1a"/><path d="M15 4V0" stroke="#3b2a1a"/><path d="M15 0h6v1.2h-6z" fill="#c4161c"/><path d="M15 1.2h6v1.4h-6z" fill="#f3c22b"/><path d="M15 2.6h6v1.2h-6z" fill="#c4161c"/></symbol>
+  <symbol id="oli" viewBox="0 0 12 15"><ellipse cx="6.8" cy="14" rx="4" ry="1" fill="#000" opacity=".25"/><path d="M6 14v-5" stroke="#4a3620" stroke-width="1.4"/><ellipse cx="6" cy="7" rx="5" ry="4" fill="#6f7a44" stroke="#3a4220" stroke-width=".7"/><ellipse cx="4.8" cy="6" rx="2.6" ry="2" fill="#9aa66a"/></symbol>
+  <symbol id="twr" viewBox="0 0 12 34"><path d="M3 34V8h6v26z" fill="#e0c690" stroke="#3b2a1a" stroke-width=".8"/><path d="M3 8l3-8 3 8z" fill="#2f3a2f"/><circle cx="6" cy="12" r="2.2" fill="#fbf7ee" stroke="#3b2a1a" stroke-width=".7"/><path d="M4 18h4M4 23h4M4 28h4" stroke="#8a6c3a" stroke-width=".7"/></symbol>
+  <symbol id="eif" viewBox="0 0 12 34"><path d="M6 0L5 10 3.4 20 0 34h3l2-7h2l2 7h3L8.6 20 7 10z" fill="#4a3c30" stroke="#fbf6ea" stroke-width=".5"/><path d="M3.6 20h4.8M4.6 12h2.8M2.2 27h7.6" stroke="#fbf6ea" stroke-width=".8"/></symbol>
+  <symbol id="cl" viewBox="0 0 90 36"><path d="M10 32c-11 0-11-13 1-13 1-10 15-14 22-6 5-12 25-12 28 1 11-4 21 4 18 13 10 0 10 5 0 5z" fill="#fbf8f0"/><path d="M10 32c-6 0-8-4-6-7 14 3 40 3 76 0 2 3 0 7-1 7z" fill="#c9cfd0"/></symbol>
+  ${Object.keys(POLY).map(k=>`<clipPath id="clip-${k}">${POLY[k].map(p=>`<path d="${toD(p)}"/>`).join('')}</clipPath>`).join('')}
+  <clipPath id="sea"><rect x="52" y="52" width="1096" height="596" rx="6"/></clipPath>
+</defs>
+<rect width="1200" height="700" fill="url(#bronze)"/>
+<rect x="14" y="14" width="1172" height="672" rx="4" fill="#2b1f0e"/>
+<rect x="24" y="24" width="1152" height="652" fill="none" stroke="#c9a45c" stroke-width="1.5" stroke-dasharray="2 5"/>
+<rect x="44" y="44" width="1112" height="612" rx="8" fill="none" stroke="#c9a45c" stroke-width="2"/>
+<g clip-path="url(#sea)">
+  <rect x="52" y="52" width="1096" height="596" fill="url(#ocean)"/>
+  <rect x="52" y="52" width="1096" height="596" filter="url(#clouds)" opacity=".35"/>
+  <g fill="none" stroke="#cfe6e6" stroke-width=".8" opacity=".18">${grat.join('')}</g>
+  <g>${Object.keys(POLY).map(k=>POLY[k].concat(EXTRA[k]).map(p=>shoal(toD(p))).join('')).join('')}${canarias.map(([x,y,rx,ry])=>`<ellipse cx="${x}" cy="${y}" rx="${rx+8}" ry="${ry+8}" fill="#8fd0d2" opacity=".15"/>`).join('')}</g>
+  ${(() => { const [ox, oy] = PROJ.P(-109,17.2), [gx, gy] = PROJ.P(-92.3,23.6), [nx, ny] = PROJ.S(2.9,54.4), [mx, my] = PROJ.I(2.6,37.2), [ax, ay] = PROJ.A(-4.3,45.6), [ix, iy] = PROJ.S(-8.1,53.1);
+    return `<g filter="url(#relief)">${EXTRA.S.map(p=>`<path d="${toD(p)}" fill="#cbc7ae"/>`).join('')}</g>
+    ${EXTRA.S.map(p=>`<path d="${toD(p)}" fill="none" stroke="#6e6a55" stroke-width="1.4"/>`).join('')}`; })()}
+  ${['P','S','I','A'].map(k=>{ const [x0,y0,x1,y1] = BBOX[k];
+    return `<g class="land" data-k="${k}" tabindex="0" role="button" aria-label="${TIERRAS.find(t=>t.k===k).name}">
+     <g filter="url(#relief)" clip-path="url(#clip-${k})"><rect x="${x0-2}" y="${y0-2}" width="${x1-x0+4}" height="${y1-y0+4}" fill="#efe6cf"/><g opacity=".8">${flagArt(CODE[k], x0-2, y0-2, x1+2, y1+2)}</g></g>
+     ${k === 'I' ? `<g filter="url(#relief)">${canarias.map(([x,y,rx,ry])=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#e2b93c" stroke="#7a1f14" stroke-width="1.3"/>`).join('')}</g>` : ''}
+     ${POLY[k].map(p=>`<path d="${toD(p)}" fill="none" stroke="#2a1d10" stroke-width="1.6" stroke-linejoin="round" opacity=".85"/>`).join('')}
+     ${features(k)}
+     ${POLY[k].map(p=>`<path class="edge" d="${toD(p)}" stroke-linejoin="round"/>`).join('')}
+   </g>`; }).join('')}
+  <g class="cloud" opacity=".9" pointer-events="none">${[[610,250,.7],[560,600,.6],[960,330,.6]].map(([x,y,s])=>`<use href="#cl" x="${x}" y="${y}" width="${90*s}" height="${36*s}"/>`).join('')}</g>
+  <g transform="translate(1078 350)" pointer-events="none">
+    <circle r="38" fill="none" stroke="#e8d8b0" stroke-width="1" opacity=".6"/><circle r="30" fill="none" stroke="#e8d8b0" stroke-width=".7" stroke-dasharray="2 3" opacity=".6"/>
+    ${[0,45,90,135,180,225,270,315].map(a=>{const L=a%90?26:44;return `<g transform="rotate(${a})"><path d="M0 ${-L}L6 0H0z" fill="#e8d8b0"/><path d="M0 ${-L}L-6 0H0z" fill="#8a6f3a"/></g>`}).join('')}
+    <text y="-50" text-anchor="middle" font-family="Cinzel,serif" font-size="14" fill="#e8d8b0">N</text>
+  </g>
+  <rect x="52" y="52" width="1096" height="596" fill="url(#vig)" pointer-events="none"/>
+  <rect x="52" y="52" width="1096" height="596" filter="url(#grain)" pointer-events="none"/>
+</g>
+<g font-family="Cinzel,Georgia,serif" text-anchor="middle">
+  <rect x="470" y="22" width="260" height="40" rx="3" fill="#2b1f0e" stroke="#c9a45c" stroke-width="2"/>
+  <text x="600" y="49" font-size="20" font-weight="700" letter-spacing="14" fill="#efe2c2">P I S A</text>
+  <rect x="470" y="638" width="260" height="40" rx="3" fill="#2b1f0e" stroke="#c9a45c" stroke-width="2"/>
+  <text x="600" y="665" font-size="18" font-weight="700" letter-spacing="5" fill="#efe2c2">¿WHY NOT?</text>
+</g>
+${TIERRAS.map(sealSvg).join('')}`;
+
+// ---------- ui ----------
+const tabs = document.getElementById('tabs');
+const info = document.getElementById('info');
+tabs.innerHTML = TIERRAS.map(t =>
+  `<button class="tab" id="tab-${t.k}" data-k="${t.k}" style="--c:${t.c};--t:${t.t}" aria-pressed="false" aria-label="${t.name}">${t.k}</button>`
+).join('') + `<button class="all" id="tab-all" data-k="">Ver todas</button>`;
+
+const toast = document.getElementById('toast');
+const FULL = [0, 0, 1200, 700];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let armed = '', zoomed = '', vb = FULL.slice(), anim = 0;
+
+// viewBox que encuadra el país con margen, con la proporción del mapa
+function frame(k){
+  const [x0, y0, x1, y1] = BBOX[k], pad = 40;
+  let w = x1 - x0 + pad * 2, h = y1 - y0 + pad * 2;
+  const r = 1200 / 700;
+  if (w / h > r) h = w / r; else w = h * r;
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  let x = Math.min(Math.max(cx - w / 2, 0), 1200 - w), y = Math.min(Math.max(cy - h / 2, 0), 700 - h);
+  return [x, y, w, h];
+}
+// punto "dentro" del país hacia el que se entra
+const HEART = {P: PROJ.P(-101.5, 22.5), I: PROJ.I(-3.7, 40.2), S: PROJ.S(-1.5, 52.6), A: PROJ.A(2.4, 46.6)};
+function deep(k){
+  const [x0, y0, x1, y1] = BBOX[k], [cx, cy] = HEART[k];
+  const w = Math.max(x1 - x0, (y1 - y0) * 1200 / 700) * 0.22, h = w * 700 / 1200;
+  return [cx - w / 2, cy - h / 2, w, h];
+}
+const inOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+function zoomTo(to, instant, ms = 1100, ease = inOut){
+  cancelAnimationFrame(anim);
+  const from = vb.slice(), t0 = performance.now(), dur = instant || reduce ? 0 : ms;
+  // centro lineal y tamaño geométrico: el acercamiento se siente constante
+  const fc = [from[0] + from[2] / 2, from[1] + from[3] / 2], tc = [to[0] + to[2] / 2, to[1] + to[3] / 2];
+  const step = now => {
+    const p = dur ? Math.min((now - t0) / dur, 1) : 1, e = ease(p);
+    const w = from[2] * Math.pow(to[2] / from[2], e), h = w * 700 / 1200;
+    const cx = fc[0] + (tc[0] - fc[0]) * e, cy = fc[1] + (tc[1] - fc[1]) * e;
+    vb = [cx - w / 2, cy - h / 2, w, h];
+    map.setAttribute('viewBox', vb.map(v => v.toFixed(2)).join(' '));
+    if (p < 1) anim = requestAnimationFrame(step);
+  };
+  anim = requestAnimationFrame(step);
+  return dur;
+}
+function highlight(k){
+  map.classList.toggle('focus', !!k);
+  map.querySelectorAll('.land,.seal').forEach(el => el.classList.toggle('on', el.dataset.k === k));
+  map.querySelectorAll('.land').forEach(el => el.classList.toggle('armed', el.dataset.k === armed));
+  tabs.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
+}
+function arm(k){
+  armed = k;
+  const t = TIERRAS.find(x => x.k === k);
+  highlight(k);
+  // el aviso aparece sobre el país elegido (en % del mapa visible)
+  const [x0, y0, x1, y1] = BBOX[k];
+  // debajo del país si está arriba, encima si está abajo
+  const ty = (y0 + y1) / 2 < 350 ? y1 + 28 : y0 - 28;
+  const px = ((x0 + x1) / 2 - vb[0]) / vb[2] * 100, py = (ty - vb[1]) / vb[3] * 100;
+  toast.style.left = Math.min(Math.max(px, 22), 78) + '%';
+  toast.style.top = Math.min(Math.max(py, 12), 88) + '%';
+  toast.style.setProperty('--c', t.c);
+  toast.innerHTML = `Presiona de nuevo para confirmar <b>${t.name}</b>`;
+  toast.classList.add('show');
+}
+function disarm(){
+  armed = '';
+  toast.classList.remove('show');
+  highlight(zoomed);
+}
+function card(t){
+  info.style.setProperty('--c', t.c); info.style.setProperty('--t', t.t);
+  info.innerHTML = `<button class="back" id="back">← Volver al mapa</button>
+    <div><span class="flag" aria-hidden="true">${flagIcon(t.flag)}</span><h2>${t.name}</h2>
+      <p class="sub">${t.sub}</p>${t.note ? `<blockquote class="note">${t.note.map(p=>`<p>${p}</p>`).join('')}</blockquote>` : ''}</div>
+    <dl class="facts mean"><div><dt>Significado</dt><dd>${t.text.map(p=>`<p>${p}</p>`).join('')}</dd></div></dl>`;
+}
+let timer = 0;
+// segundo clic: el mapa entra en el país, se desvanece y queda solo la ficha
+function confirmK(k, instant){
+  const t = TIERRAS.find(x => x.k === k);
+  armed = ''; zoomed = k;
+  toast.classList.remove('show');
+  highlight(k);
+  try { history.replaceState(null, '', '#' + k.toLowerCase()); } catch(e){}
+  clearTimeout(timer);
+  const show = () => {
+    if (zoomed !== k) return;
+    card(t);
+    document.body.classList.add('inside');
+    info.hidden = false; info.classList.remove('enter'); void info.offsetWidth; info.classList.add('enter');
+    window.scrollTo(0, 0);
+  };
+  if (instant || reduce){ zoomTo(deep(k), true); return show(); }
+  const box = document.getElementById('box');
+  box.scrollIntoView({behavior: 'smooth', block: 'center'});
+  const dur = 1700;
+  zoomTo(deep(k), false, dur, p => p * p * p); // acelera hacia adentro
+  timer = setTimeout(() => box.classList.add('dive'), dur * 0.55);
+  setTimeout(show, dur);
+}
+function reset(instant){
+  const was = zoomed;
+  armed = ''; zoomed = '';
+  clearTimeout(timer);
+  toast.classList.remove('show');
+  highlight('');
+  info.hidden = true;
+  document.body.classList.remove('inside');
+  try { history.replaceState(null, '', location.pathname + location.search); } catch(e){}
+  const box = document.getElementById('box');
+  if (was && !instant && !reduce){
+    // sale del país: aparece cerca y se aleja hasta ver el mapa completo
+    window.scrollTo(0, 0);
+    void box.offsetWidth; box.classList.remove('dive');
+    zoomTo(FULL, false, 1300, t => 1 - Math.pow(1 - t, 3));
+  } else { box.classList.remove('dive'); zoomTo(FULL, true); }
+}
+function pick(k){
+  if (!k) return reset();
+  if (armed === k) return confirmK(k);
+  if (zoomed === k && !armed) return; // ya está abierto
+  arm(k);
+}
+function fromHash(){
+  const h = location.hash.slice(1).toUpperCase();
+  TIERRAS.some(t => t.k === h) ? confirmK(h, true) : reset(true);
+}
+document.addEventListener('click', e => {
+  if (e.target.closest('#back')) return reset();
+  const el = e.target.closest('[data-k]');
+  if (el) return pick(el.dataset.k);
+  if (armed && e.target.closest('#map')) disarm(); // tocar el mar cancela
+});
+document.addEventListener('keydown', e => {
+  const el = e.target.closest && e.target.closest('svg [data-k]');
+  if (el && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); pick(el.dataset.k); }
+  if (e.key === 'Escape') armed ? disarm() : reset();
+});
+window.addEventListener('hashchange', fromHash);
+fromHash();
+const box = document.getElementById('box');
+if (box.scrollWidth > box.clientWidth) box.scrollLeft = (box.scrollWidth - box.clientWidth) / 2;
+}
+</script>
+</body>
+</html>

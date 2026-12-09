@@ -1,0 +1,95 @@
+html, body { margin: 0; height: 100%; background: #121212; }
+
+.coil {
+  --card-w: min(20.5vw, 470px);
+  --card-h: calc(var(--card-w) / 1.509);
+  --gap: 14px;
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 420px;
+  background: #121212;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (max-width: 700px) {
+  .coil { --card-w: 64vw; --gap: 10px; }
+}
+
+.coil-stage { position: absolute; inset: 0; }
+.coil-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  cursor: grab;
+  outline: none;
+}
+.coil-stage canvas.is-dragging { cursor: grabbing; }
+.coil-stage canvas:focus-visible { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.55); }
+
+.coil-hint {
+  position: absolute;
+  left: 0; right: 0;
+  top: calc(50% + var(--card-h) / 2 + 40px);
+  margin: 0;
+  text-align: center;
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  font-size: clamp(16px, 1.6vw, 24px);
+  letter-spacing: 0.32em;
+  padding-left: 0.32em; /* balance trailing letter-spacing */
+  color: #c9a96e;
+  pointer-events: none;
+  user-select: none;
+}
+
+.coil-live {
+  position: absolute; width: 1px; height: 1px; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* Music toggle */
+.music-toggle {
+  position: fixed;
+  top: 20px; right: 20px;
+  z-index: 10;
+  width: 44px; height: 44px;
+  display: grid; place-items: center;
+  padding: 0;
+  border: 1px solid rgba(201, 169, 110, 0.55);
+  border-radius: 50%;
+  background: rgba(18, 18, 18, 0.6);
+  color: #c9a96e;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+.music-toggle:hover { border-color: #c9a96e; background: rgba(201, 169, 110, 0.12); }
+.music-toggle:focus-visible { outline: 2px solid #f4ecdc; outline-offset: 3px; }
+.music-toggle svg {
+  width: 22px; height: 22px;
+  fill: currentColor; stroke: currentColor;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.music-toggle .icon-off { display: none; }
+.music-toggle.is-muted .icon-on { display: none; }
+.music-toggle.is-muted .icon-off { display: block; }
+
+/* Static fallback when WebGL is unavailable */
+.coil-fallback {
+  position: absolute; left: 0; right: 0;
+  top: 50%; transform: translateY(-50%);
+  display: flex; gap: var(--gap);
+  overflow-x: auto;
+  padding: 0 calc(50vw - var(--card-w) / 2);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.coil-fallback[hidden] { display: none; }
+.coil-fallback img {
+  flex: 0 0 var(--card-w);
+  height: var(--card-h);
+  object-fit: cover;
+  scroll-snap-align: center;
+  display: block;
+}

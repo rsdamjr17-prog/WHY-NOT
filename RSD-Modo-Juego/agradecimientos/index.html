@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agradecimientos</title>
+  <meta name="claude:search" content="Página de agradecimientos con un carrusel horizontal de cartas en papel marfil, una por persona, con su nombre y un sello de lacre. Las cartas avanzan solas y se pueden arrastrar o recorrer con la rueda o las flechas; en los bordes se curvan como a través de un lente de vidrio. Fondo oscuro, título dorado y música de fondo con botón para silenciarla." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" />
+  <link rel="stylesheet" href="coil.css" />
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <section class="coil" aria-labelledby="coil-title">
+    <div class="coil-stage"></div>
+    <div class="coil-fallback" hidden></div>
+    <h1 class="coil-hint" id="coil-title">AGRADECIMIENTOS</h1>
+    <p class="coil-live" aria-live="polite"></p>
+  </section>
+
+  <audio id="bg-music" src="assets/musica.mp3" loop preload="auto"></audio>
+  <button class="music-toggle" type="button" aria-pressed="false" aria-label="Silenciar música">
+    <svg class="icon-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none"/></svg>
+    <svg class="icon-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none"/></svg>
+  </button>
+
+  <script>/* dentro del juego: si el sonido del juego está apagado, esta página empieza silenciada */
+    try{if(window.parent!==window&&window.parent.S&&!window.parent.S.sound)document.getElementById('bg-music').muted=true;}catch(e){}</script>
+  <script src="music.js"></script>
+  <script type="module" src="coil.js?v=4"></script>
+</body>
+</html>

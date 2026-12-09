@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La dopamina</title>
+<meta name="claude:search" content="Capítulo sobre la dopamina presentado como un libro abierto: páginas de papel con tipografía clásica que se pasan con botones, flechas del teclado o deslizando. Habla de la exploración humana, la motivación y la dopamina como la molécula del por qué, y cierra con una cita de Platón.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: quiet, literary, a printed chapter you sit down to read
+IDEA: an open hardback on a desk; text flows across real pages
+PICTURE: the book itself, two pages with a spine shadow
+COLOUR and TYPE: warm paper, near-black ink, deep green desk; EB Garamond throughout
+LAYOUT: centred spread, page turn controls under it; one page per view on narrow screens
+*/
+:root{color-scheme:light dark;--desk:light-dark(#2f3d36,#141a17);--paper:#f7f1e3;--paper2:#efe6d2;--ink:#2a241d;--soft:#6e6355;--accent:#7a3b2e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(ellipse at 50% 30%,color-mix(in srgb,var(--desk) 80%,#fff 8%),var(--desk) 70%);color:var(--ink);font:18px/1.6 "EB Garamond",Garamond,Georgia,serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:max(16px,3vh) 12px;overflow:hidden}
+.book{position:relative;width:min(1080px,100%);height:min(720px,calc(100vh - 110px));border-radius:4px 4px 4px 4px;background:linear-gradient(90deg,var(--paper2),var(--paper) 6%,var(--paper) 94%,var(--paper2));box-shadow:0 2px 0 #d8ccb2,0 4px 0 #cfc2a6,0 6px 0 #c6b89b,0 30px 60px rgba(0,0,0,.45)}
+.book.two{background:linear-gradient(90deg,var(--paper2),var(--paper) 4%,var(--paper) 46%,#ddd1b8 50%,var(--paper) 54%,var(--paper) 96%,var(--paper2))}
+.book.two::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:60px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(60,40,20,.16) 45%,rgba(60,40,20,.22) 50%,rgba(60,40,20,.16) 55%,transparent);pointer-events:none}
+.pages{position:absolute;inset:var(--pad) var(--padx);overflow:hidden;column-fill:auto;outline:none;hyphens:auto;-webkit-hyphens:auto;text-align:justify}
+.pages:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
+.folio{position:absolute;bottom:18px;font-size:14px;color:var(--soft);font-variant-numeric:oldstyle-nums}
+.folio.l{left:var(--padx)}.folio.r{right:var(--padx)}
+.opener{break-after:column;height:100%;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.opener small{display:block;font-size:15px;letter-spacing:.2em;color:var(--soft);margin-bottom:14px}
+.opener h1{font-weight:400;font-size:clamp(38px,6vw,52px);line-height:1.05;margin:0}
+.opener .orn{margin:22px auto 0;width:90px;border:0;border-top:1px solid var(--soft);opacity:.6}
+p{margin:0 0 .2em;text-indent:1.5em}
+p.first{text-indent:0}
+p.first::first-letter{float:left;font-size:3.6em;line-height:.85;padding:.06em .08em 0 0;color:var(--accent)}
+.qs{margin:.8em 0 .8em 1.5em;font-style:italic;text-align:left}
+.qs p{text-indent:0;margin-bottom:.35em}
+blockquote{margin:1.6em 1em 0;text-align:center;font-style:italic;font-size:1.12em;break-inside:avoid}
+blockquote p{text-indent:0}
+.nav{display:flex;align-items:center;gap:14px;color:#efe6d2;font-size:16px}
+.nav button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(239,230,210,.45);background:transparent;color:inherit;font:inherit;font-size:22px;cursor:pointer}
+.nav button:hover:not(:disabled){background:rgba(239,230,210,.12)}
+.nav button:disabled{opacity:.3;cursor:default}
+.nav button:focus-visible{outline:2px solid #efe6d2;outline-offset:3px}
+.nav span{min-width:7.5em;text-align:center;font-variant-numeric:oldstyle-nums}
+@media(max-width:600px){body{font-size:17px}.pages{text-align:left}}
+</style>
+</head>
+<body>
+<div class="book" id="book">
+  <div class="pages" id="pages" tabindex="0" aria-label="Páginas del capítulo. Usa las flechas para pasar página.">
+    <div class="opener">
+      <small>CAPÍTULO</small>
+      <h1>La dopamina</h1>
+      <hr class="orn">
+    </div>
+
+    <p class="first">En este capítulo abordaremos el tema de la dopamina. Pero, ¿qué es la dopamina? La dopamina es un neurotransmisor encargado de transmitir mensajes desde las neuronas que la producen hacia otras células. Aunque se trata de un concepto bastante amplio, en este trabajo lo analizaremos desde diferentes puntos de vista.</p>
+
+    <p>Para comprender la magnitud de este neurotransmisor, debemos preguntarnos por qué el ser humano decidió buscar nuevos territorios. Eventos históricos como «la gran migración», «el descubrimiento de América» o el viaje del «Apolo 11» tienen su fundamento en la dopamina. Y según el doctor Daniel Lieberman, vicepresidente del Departamento de Psiquiatría y Ciencias del Comportamiento de la Universidad George Washington, y estudios realizados en la Universidad de Minnesota, se ha comprobado que los fármacos que estimulan la dopamina aumentan la conducta exploratoria. Esto sugiere una relación entre niveles elevados de dopamina y la tendencia humana a descubrir lo nuevo.</p>
+
+    <p>Pero su importancia no se limita a la exploración. La dopamina también es conocida como la hormona de la felicidad, el neurotransmisor del placer o la molécula de la motivación. Y aquí es donde me gustaría introducir un nuevo concepto o apodo: la molécula del «por qué».</p>
+
+    <div class="qs">
+      <p>¿Por qué siempre estamos en búsqueda de algo nuevo?</p>
+      <p>¿Por qué iniciamos proyectos con gran ímpetu y luego no podemos continuarlos?</p>
+      <p>¿Por qué hacemos cosas que sabemos que nos hacen daño? ¿O por qué hacemos otras que sabemos que son sanas?</p>
+    </div>
+
+    <p>Esta inquietud no es reciente: filósofos como Platón, Sócrates y Aristóteles fueron pioneros en plantear la base de la filosofía a partir de una pregunta esencial: ¿por qué hacemos, sentimos y pensamos las cosas?</p>
+
+    <p>Quizás la respuesta esté en la dopamina: es lo que nos motiva, lo que nos satisface y lo que nos hace felices. Y también es aquello que podemos regular mediante nuestras acciones y hábitos, pero también es algo que podemos dañar si no lo cuidamos bien, siendo nuestra responsabilidad el saber cuidarlo, pues, como decía Platón:</p>
+
+    <blockquote><p>«La victoria sobre uno mismo es, de todas las victorias, la primera y la mejor».</p></blockquote>
+  </div>
+  <div class="folio l" id="fl"></div>
+  <div class="folio r" id="fr"></div>
+</div>
+
+<nav class="nav" aria-label="Pasar página">
+  <button type="button" id="prev" aria-label="Página anterior">‹</button>
+  <span id="count" aria-live="polite"></span>
+  <button type="button" id="next" aria-label="Página siguiente">›</button>
+</nav>
+
+<script>
+{
+  const book = document.getElementById('book'), pages = document.getElementById('pages');
+  const prev = document.getElementById('prev'), next = document.getElementById('next'), count = document.getElementById('count');
+  const fl = document.getElementById('fl'), fr = document.getElementById('fr');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let per = 2, step = 0, view = 0, views = 1, total = 1;
+
+  function layout() {
+    const W = book.clientWidth, H = book.clientHeight;
+    per = W >= 760 ? 2 : 1;
+    book.classList.toggle('two', per === 2);
+    const padx = per === 2 ? Math.round(W * 0.055) : Math.max(22, Math.round(W * 0.08));
+    const pad = Math.max(36, Math.round(H * 0.08));
+    const gap = per === 2 ? padx * 2 : padx * 2;
+    book.style.setProperty('--padx', padx + 'px');
+    book.style.setProperty('--pad', pad + 'px');
+    const inner = W - padx * 2;
+    const colW = per === 2 ? (inner - gap) / 2 : inner;
+    pages.style.columnWidth = colW + 'px';
+    pages.style.columnGap = gap + 'px';
+    pages.style.columnCount = 'auto';
+    step = inner + gap;
+    total = Math.max(1, Math.round((pages.scrollWidth + gap) / (colW + gap)));
+    views = Math.ceil(total / per);
+    go(Math.min(view, views - 1), true);
+  }
+
+  function go(v, instant) {
+    const dir = Math.sign(v - view);
+    view = Math.max(0, Math.min(views - 1, v));
+    pages.scrollLeft = view * step;
+    if (!instant && dir && !reduce.matches && pages.animate)
+      pages.animate([{ opacity: 0, transform: `translateX(${dir * 24}px)` }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    const a = view * per + 1, b = Math.min(total, a + per - 1);
+    if (per === 2) { fl.textContent = a > 1 ? a : ''; fr.textContent = b > a ? b : ''; }
+    else { fl.textContent = ''; fr.textContent = a > 1 ? a : ''; }
+    count.textContent = per === 2 && b > a ? `Páginas ${a}–${b} de ${total}` : `Página ${a} de ${total}`;
+    prev.disabled = view === 0; next.disabled = view >= views - 1;
+  }
+
+  prev.addEventListener('click', () => go(view - 1));
+  next.addEventListener('click', () => go(view + 1));
+  addEventListener('keydown', e => {
+    if (e.target.closest && e.target.closest('button') && (e.key === ' ' || e.key === 'Enter')) return;
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(view + 1); }
+    else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(view - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); go(0); }
+    else if (e.key === 'End') { e.preventDefault(); go(views - 1); }
+  });
+  let sx = null;
+  book.addEventListener('pointerdown', e => { sx = e.clientX; });
+  book.addEventListener('pointerup', e => { if (sx === null) return; const d = e.clientX - sx; sx = null; if (Math.abs(d) > 40) go(view + (d < 0 ? 1 : -1)); });
+  pages.addEventListener('wheel', e => { e.preventDefault(); }, { passive: false });
+  let wt = 0;
+  book.addEventListener('wheel', e => { const now = Date.now(); if (now - wt < 450 || Math.abs(e.deltaY) < 8) return; wt = now; go(view + (e.deltaY > 0 ? 1 : -1)); }, { passive: true });
+
+  const ro = new ResizeObserver(() => layout()); ro.observe(book);
+  document.fonts && document.fonts.ready.then(layout);
+  layout();
+}
+</script>
+</body>
+</html>
